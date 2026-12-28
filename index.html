@@ -684,34 +684,25 @@ html[data-theme="light"] .pcb-board:after{
 }
 
 
-/* --- Real downloadable 3D PCB asset --- */
-.real-model-stage{inset:0 0 54px;overflow:visible}
-.real-pcb-model{
-  display:block;position:relative;z-index:2;width:min(430px,116%);height:370px;
-  margin:auto;background:transparent;--poster-color:transparent;
-  filter:drop-shadow(0 24px 24px rgba(0,0,0,.22));
-  --progress-bar-color:var(--accent);--progress-bar-height:2px;
-}
-.model-loading{
-  display:grid;place-items:center;width:100%;height:100%;
-  color:var(--muted);font:9px "DM Mono",monospace;letter-spacing:.14em;
+/* --- Live 3D KiCad board embed --- */
+.real-model-stage{inset:0 0 54px;overflow:hidden;border-radius:4px}
+.real-pcb-frame{
+  display:block;position:relative;z-index:2;width:min(460px,120%);height:390px;
+  margin:auto;border:0;border-radius:4px;background:transparent;
+  filter:drop-shadow(0 22px 22px rgba(0,0,0,.2));
 }
 .real-model-stage .orbit{z-index:0}
-.real-model-stage .float-label{z-index:4}
+.real-model-stage .float-label{z-index:4;pointer-events:none}
 @media(max-width:900px){
-  .real-pcb-model{width:min(390px,118%);height:320px}
+  .real-pcb-frame{width:min(420px,120%);height:340px}
 }
 @media(max-width:620px){
   .real-model-stage{inset:0 0 38px}
-  .real-pcb-model{width:min(370px,112%);height:290px}
+  .real-pcb-frame{width:min(390px,118%);height:310px}
   .real-model-stage .label-side{max-width:170px}
-}
-@media(prefers-reduced-motion:reduce){
-  .real-pcb-model{filter:none}
 }
 
 </style>
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 </head>
 <body><a class="skip-link" href="#top">SKIP TO MAIN CONTENT</a>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -740,24 +731,14 @@ html[data-theme="light"] .pcb-board:after{
 <aside class="hero-visual" aria-label="Interactive three-dimensional printed circuit board illustration">
 <div class="pcb-stage real-model-stage" id="pcb-stage">
   <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-  <model-viewer
-    class="real-pcb-model"
-    src="https://www.innerscene.com/api/library/esp32-s3-development-board-cee923b7/download"
-    alt="Interactive 3D ESP32-S3 development board model with USB-C, microcontroller, components and castellated pads"
-    camera-controls
-    auto-rotate
-    auto-rotate-delay="900"
-    rotation-per-second="13deg"
-    interaction-prompt="auto"
-    shadow-intensity="1.15"
-    shadow-softness="0.85"
-    exposure="1.05"
-    environment-image="neutral"
-    tone-mapping="neutral"
-    loading="eager">
-    <div slot="poster" class="model-loading">LOADING 3D PCB MODEL…</div>
-  </model-viewer>
-  <span class="float-label label-top">ESP32-S3 · 3D MODEL <b>↗</b></span>
+  <iframe
+    class="real-pcb-frame"
+    src="https://pcbkit.io/embed/boards/gh/imshymike/c6dev/main/PCB/devboard/devboard.kicad_pcb?ui=none"
+    title="Interactive 3D model of the C6dev ESP32-C6 custom PCB"
+    loading="eager"
+    allow="fullscreen"
+    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <span class="float-label label-top">C6DEV · ESP32-C6 PCB <b>↗</b></span>
   <span class="float-label label-side">DRAG TO ROTATE · SCROLL TO ZOOM</span>
   <span class="scene-cross cross-a">+</span><span class="scene-cross cross-b">+</span>
 </div>
@@ -971,7 +952,7 @@ if(themeToggle){
 }
 
 
-/* 3D model-viewer handles pointer, touch, rotation and zoom interactions natively. */
+/* PCBKit renders the real KiCad board in an interactive 3D frame. */
 
 </script>
 </body>
