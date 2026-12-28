@@ -703,6 +703,51 @@ html[data-theme="light"] .pcb-board:after{
   .real-model-stage .label-side{max-width:170px}
 }
 
+
+/* Keep the 3D board fully separate from the profile card. */
+.hero-visual{
+  min-height:0;
+  height:auto;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  justify-content:flex-end;
+  gap:12px;
+}
+.real-model-stage{
+  position:relative;
+  inset:auto;
+  width:100%;
+  height:440px;
+  flex:none;
+  overflow:visible;
+}
+.real-pcb-frame{
+  width:min(520px,135%);
+  height:440px;
+  transform:translateY(-8px);
+}
+.hero-visual .profile-card{
+  position:relative;
+  z-index:5;
+  align-self:flex-end;
+  width:min(205px,78%);
+  margin:0;
+  transform:none;
+}
+.hero-visual .profile-card:hover{transform:translateY(-3px)}
+@media(max-width:900px){
+  .hero-visual{min-height:0}
+  .real-model-stage{height:390px}
+  .real-pcb-frame{width:min(470px,135%);height:390px}
+}
+@media(max-width:620px){
+  .hero-visual{width:min(100%,390px);min-height:0;gap:8px}
+  .real-model-stage{height:330px;inset:auto}
+  .real-pcb-frame{width:min(420px,125%);height:330px;transform:translateY(-4px)}
+  .hero-visual .profile-card{width:170px;margin:0 4px 0 0}
+}
+
 </style>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
 </head>
