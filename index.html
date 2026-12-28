@@ -683,7 +683,35 @@ html[data-theme="light"] .pcb-board:after{
   box-shadow:0 0 0 1px #183d32,0 3px 0 #173b30,0 6px 0 #1c4435,0 9px 0 #244e3b,0 12px 0 #2a5942,0 15px 0 #32634a;
 }
 
+
+/* --- Real downloadable 3D PCB asset --- */
+.real-model-stage{inset:0 0 54px;overflow:visible}
+.real-pcb-model{
+  display:block;position:relative;z-index:2;width:min(430px,116%);height:370px;
+  margin:auto;background:transparent;--poster-color:transparent;
+  filter:drop-shadow(0 24px 24px rgba(0,0,0,.22));
+  --progress-bar-color:var(--accent);--progress-bar-height:2px;
+}
+.model-loading{
+  display:grid;place-items:center;width:100%;height:100%;
+  color:var(--muted);font:9px "DM Mono",monospace;letter-spacing:.14em;
+}
+.real-model-stage .orbit{z-index:0}
+.real-model-stage .float-label{z-index:4}
+@media(max-width:900px){
+  .real-pcb-model{width:min(390px,118%);height:320px}
+}
+@media(max-width:620px){
+  .real-model-stage{inset:0 0 38px}
+  .real-pcb-model{width:min(370px,112%);height:290px}
+  .real-model-stage .label-side{max-width:170px}
+}
+@media(prefers-reduced-motion:reduce){
+  .real-pcb-model{filter:none}
+}
+
 </style>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 </head>
 <body><a class="skip-link" href="#top">SKIP TO MAIN CONTENT</a>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -710,19 +738,27 @@ html[data-theme="light"] .pcb-board:after{
 <div class="hero-facts"><div class="fact"><strong>PCB & Hardware</strong><span>Primary focus</span></div><div class="fact"><strong>Embedded Systems</strong><span>Development</span></div><div class="fact"><strong>Engineering Analysis</strong><span>SI · EMC · Thermal</span></div></div>
 </div>
 <aside class="hero-visual" aria-label="Interactive three-dimensional printed circuit board illustration">
-<div class="pcb-stage" id="pcb-stage">
+<div class="pcb-stage real-model-stage" id="pcb-stage">
   <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-  <div class="pcb-board" id="pcb-board" aria-hidden="true">
-    <div class="pcb-edge"></div><div class="pcb-traces"></div>
-    <span class="pcb-via via-a"></span><span class="pcb-via via-b"></span><span class="pcb-via via-c"></span><span class="pcb-via via-d"></span>
-    <div class="pcb-chip"><span>STM32</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="pcb-port port-a"></div><div class="pcb-port port-b"></div>
-    <div class="pcb-cap cap-a"></div><div class="pcb-cap cap-b"></div><div class="pcb-cap cap-c"></div>
-    <div class="pcb-ic ic-a"></div><div class="pcb-ic ic-b"></div>
-    <div class="pcb-label">4-LAYER · FR-4</div>
-  </div>
-  <span class="float-label label-top">SIGNAL INTEGRITY <b>↗</b></span>
-  <span class="float-label label-side">HARDWARE / 3D</span>
+  <model-viewer
+    class="real-pcb-model"
+    src="https://grab3d.com/dl/circuit-board/circuit-board.glb"
+    alt="Interactive 3D model of a populated green printed circuit board with electronic components, headers, connectors and brass standoffs"
+    camera-controls
+    auto-rotate
+    auto-rotate-delay="900"
+    rotation-per-second="13deg"
+    interaction-prompt="auto"
+    shadow-intensity="1.15"
+    shadow-softness="0.85"
+    exposure="1.05"
+    environment-image="neutral"
+    tone-mapping="neutral"
+    loading="eager">
+    <div slot="poster" class="model-loading">LOADING 3D PCB MODEL…</div>
+  </model-viewer>
+  <span class="float-label label-top">REAL 3D MODEL <b>↗</b></span>
+  <span class="float-label label-side">DRAG TO ROTATE · SCROLL TO ZOOM</span>
   <span class="scene-cross cross-a">+</span><span class="scene-cross cross-b">+</span>
 </div>
 <a class="profile-card" href="https://github.com/IslamHUFE" target="_blank" rel="noopener noreferrer" aria-label="Visit Islam Tarek Moawad's GitHub profile">
@@ -935,27 +971,7 @@ if(themeToggle){
 }
 
 
-/* Interactive PCB scene: subtle pointer-driven 3D tilt */
-(function(){
-  const stage=document.getElementById("pcb-stage");
-  if(!stage||!window.matchMedia("(hover:hover) and (pointer:fine)").matches||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  let frame=0;
-  stage.addEventListener("pointermove",event=>{
-    const rect=stage.getBoundingClientRect();
-    const x=(event.clientX-rect.left)/rect.width-.5;
-    const y=(event.clientY-rect.top)/rect.height-.5;
-    cancelAnimationFrame(frame);
-    frame=requestAnimationFrame(()=>{
-      stage.style.setProperty("--mx",(x*13).toFixed(2)+"deg");
-      stage.style.setProperty("--my",(y*-10).toFixed(2)+"deg");
-    });
-  });
-  stage.addEventListener("pointerleave",()=>{
-    cancelAnimationFrame(frame);
-    stage.style.setProperty("--mx","0deg");
-    stage.style.setProperty("--my","0deg");
-  });
-})();
+/* 3D model-viewer handles pointer, touch, rotation and zoom interactions natively. */
 
 </script>
 </body>
