@@ -309,6 +309,65 @@ footer{padding:23px 0}
 @media(prefers-reduced-motion:reduce){
   .back-to-top{transition:none}
 }
+
+/* --- Warm tactile paper finish --- */
+:root{
+  --paper:#0b0c0b;
+  --white:#151715;
+  --ink:#eeeae1;
+  --muted:#aaa99f;
+  --line:#343830;
+  --accent:#df8e6c;
+  --green:#a9bba6;
+}
+body{
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(ellipse at 16% 8%,rgba(194,157,112,.075),transparent 34rem),
+    radial-gradient(ellipse at 88% 34%,rgba(121,139,116,.055),transparent 38rem),
+    repeating-linear-gradient(0deg,rgba(238,226,204,.012) 0px,rgba(238,226,204,.012) 1px,transparent 1px,transparent 5px);
+  background-attachment:fixed;
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:19;
+  pointer-events:none;
+  opacity:.13;
+  mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.52'/%3E%3C/svg%3E");
+  background-size:180px 180px;
+}
+header{
+  background:rgba(11,12,11,.88);
+  border-bottom-color:rgba(220,208,185,.16);
+}
+.profile-card,.project,.approach article,.capability,.deliverables,
+.experience article,.skill,.project-cta,.contact-box{
+  background-image:
+    linear-gradient(145deg,rgba(245,235,215,.025),transparent 58%),
+    repeating-linear-gradient(0deg,rgba(235,225,205,.012) 0px,rgba(235,225,205,.012) 1px,transparent 1px,transparent 5px);
+  border-color:rgba(220,208,185,.16);
+  box-shadow:inset 0 1px 0 rgba(255,245,225,.025);
+}
+.profile-card{background-color:#151815}
+.project,.experience article,.skill{background-color:#141714}
+.approach article,.capability,.deliverables{background-color:#111411}
+.project-cta,.contact-box{background-color:#171a16}
+.project:hover,.approach article:hover,.capability:hover,.experience article:hover,.skill:hover{
+  border-color:rgba(223,142,108,.48);
+}
+.button{
+  border-color:rgba(220,208,185,.32);
+  background-image:linear-gradient(145deg,rgba(245,235,215,.035),transparent);
+}
+.fact{border-left-color:var(--accent)}
+.focus-row,.cert,.education{border-color:rgba(220,208,185,.16)}
+.project-media{background-color:#171a16;border-color:rgba(220,208,185,.16)}
+@media(prefers-reduced-transparency:reduce){
+  body::after{opacity:.07}
+}
 </style>
 </head>
 <body><a class="skip-link" href="#top">SKIP TO MAIN CONTENT</a>
