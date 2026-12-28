@@ -511,25 +511,50 @@ html[data-theme="light"] .menu-toggle{
   color:var(--ink);
   border-color:var(--line);
 }
-.nav-controls{display:flex;align-items:center;gap:8px}
+.nav-controls{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 0 auto}
+.navlinks{order:2}
+.nav-controls{order:3}
 .theme-toggle{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:38px;height:38px;padding:0;
-  border:1px solid var(--line);border-radius:2px;
-  background:var(--surface);color:var(--ink);
-  cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
+  position:relative;display:inline-flex;align-items:center;justify-content:flex-start;
+  width:108px;height:40px;padding:3px;flex:0 0 auto;overflow:hidden;
+  border:1px solid var(--accent);border-radius:999px;
+  background:var(--surface-soft);color:var(--ink);
+  cursor:pointer;box-shadow:inset 0 1px 3px rgba(0,0,0,.18);
+  transition:background .25s ease,border-color .25s ease,transform .2s ease;
 }
-.theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
-.theme-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.theme-icon-moon{display:none}
-html[data-theme="light"] .theme-icon-sun{display:none}
-html[data-theme="light"] .theme-icon-moon{display:block}
+.theme-toggle:hover{border-color:var(--accent);transform:translateY(-1px)}
+.switch-label{
+  position:absolute;top:50%;left:46px;transform:translateY(-50%);
+  color:var(--ink);font:600 .59rem "DM Mono",monospace;
+  letter-spacing:.1em;line-height:1;pointer-events:none;
+}
+.switch-thumb{
+  position:absolute;top:3px;left:3px;width:32px;height:32px;
+  display:grid;place-items:center;border-radius:50%;
+  color:#fff;background:var(--accent);
+  box-shadow:0 2px 6px rgba(0,0,0,.24);
+  transition:transform .3s cubic-bezier(.22,.75,.25,1),background .25s ease;
+}
+.switch-thumb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.switch-sun{display:none}
+html[data-theme="light"] .switch-thumb{transform:translateX(68px)}
+html[data-theme="light"] .switch-label{left:11px}
+html[data-theme="light"] .switch-moon{display:none}
+html[data-theme="light"] .switch-sun{display:block}
 @media(max-width:620px){
   .nav-controls{margin-left:auto}
-  .theme-toggle{width:36px;height:36px}
+}
+@media(max-width:390px){
+  .nav-controls{gap:6px}
+  .theme-toggle{width:94px;height:36px}
+  .switch-thumb{width:28px;height:28px}
+  html[data-theme="light"] .switch-thumb{transform:translateX(60px)}
+  .switch-label{left:40px;font-size:.54rem}
+  html[data-theme="light"] .switch-label{left:9px}
+  .switch-thumb svg{width:14px;height:14px}
 }
 @media(prefers-reduced-motion:reduce){
-  .theme-toggle{transition:none}
+  .theme-toggle,.switch-thumb{transition:none}
 }
 
 </style>
@@ -537,14 +562,17 @@ html[data-theme="light"] .theme-icon-moon{display:block}
 <body><a class="skip-link" href="#top">SKIP TO MAIN CONTENT</a>
 <header><nav class="wrap" aria-label="Main navigation">
 <a class="brand" href="#top">ISLAM TAREK <span>—</span> ENGINEERING</a>
+<div class="navlinks" id="site-nav"><a href="#work">WORK</a><a href="#capabilities">CAPABILITIES</a><a href="#about">ABOUT</a><a href="#experience">EXPERIENCE</a><a href="#contact">CONTACT</a></div>
 <div class="nav-controls">
-  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
-    <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2.1M12 19.9V22M4.93 4.93l1.48 1.48m11.18 11.18 1.48 1.48M2 12h2.1m15.8 0H22M4.93 19.07l1.48-1.48M17.59 6.41l1.48-1.48"/></svg>
-    <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.7 8.7 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z"/></svg>
+  <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark theme active. Switch to light theme" title="Switch to light theme">
+    <span class="switch-label">DARK</span>
+    <span class="switch-thumb" aria-hidden="true">
+      <svg class="switch-moon" viewBox="0 0 24 24"><path d="M20.2 15.1A8.7 8.7 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z"/></svg>
+      <svg class="switch-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2.1M12 19.9V22M4.93 4.93l1.48 1.48m11.18 11.18 1.48 1.48M2 12h2.1m15.8 0H22M4.93 19.07l1.48-1.48M17.59 6.41l1.48-1.48"/></svg>
+    </span>
   </button>
   <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true">☰</span></button>
 </div>
-<div class="navlinks" id="site-nav"><a href="#work">WORK</a><a href="#capabilities">CAPABILITIES</a><a href="#about">ABOUT</a><a href="#experience">EXPERIENCE</a><a href="#contact">CONTACT</a></div>
 </nav></header>
 <main id="top">
 <div class="wrap hero">
@@ -738,9 +766,11 @@ function applyTheme(theme,preference){
   document.documentElement.setAttribute("data-theme",theme);
   document.documentElement.setAttribute("data-theme-preference",preference||"saved");
   const isDark=theme==="dark";
-  themeToggle.setAttribute("aria-label",isDark?"Switch to light theme":"Switch to dark theme");
+  themeToggle.setAttribute("aria-label",isDark?"Dark theme active. Switch to light theme":"Light theme active. Switch to dark theme");
   themeToggle.setAttribute("title",isDark?"Switch to light theme":"Switch to dark theme");
-  themeToggle.setAttribute("aria-pressed",String(!isDark));
+  themeToggle.setAttribute("aria-checked",String(!isDark));
+  const switchLabel=themeToggle.querySelector(".switch-label");
+  if(switchLabel)switchLabel.textContent=isDark?"DARK":"LIGHT";
   if(themeColor)themeColor.setAttribute("content",isDark?"#0b0c0b":"#eee9de");
 }
 if(themeToggle){
