@@ -689,6 +689,7 @@ html[data-theme="light"] .pcb-board:after{
 .real-pcb-frame{
   display:block;position:relative;z-index:2;width:min(460px,120%);height:390px;
   margin:auto;border:0;border-radius:4px;background:transparent;
+  transform:translateY(-34px);
   filter:drop-shadow(0 22px 22px rgba(0,0,0,.2));
 }
 .real-model-stage .orbit{z-index:0}
@@ -698,7 +699,7 @@ html[data-theme="light"] .pcb-board:after{
 }
 @media(max-width:620px){
   .real-model-stage{inset:0 0 38px}
-  .real-pcb-frame{width:min(390px,118%);height:310px}
+  .real-pcb-frame{width:min(390px,118%);height:310px;transform:translateY(-24px)}
   .real-model-stage .label-side{max-width:170px}
 }
 
@@ -735,7 +736,7 @@ html[data-theme="light"] .pcb-board:after{
   <model-viewer
     class="real-pcb-frame"
     src="/images/Gyroscope.glb"
-    alt="Interactive 3D model of a custom printed circuit board"
+    alt="Interactive 3D model of the Mechanical Vibrations Analyzer PCB"
     camera-controls
     auto-rotate
     rotation-per-second="16deg"
@@ -746,7 +747,7 @@ html[data-theme="light"] .pcb-board:after{
     camera-orbit="35deg 68deg 2.8m"
     loading="eager"
     touch-action="pan-y"></model-viewer>
-  <span class="float-label label-top">C6DEV · ESP32-C6 PCB <b>↗</b></span>
+  <span class="float-label label-top">MECHANICAL VIBRATIONS ANALYZER · PCB <b>↗</b></span>
   <span class="float-label label-side">DRAG TO ROTATE · SCROLL TO ZOOM</span>
   <span class="scene-cross cross-a">+</span><span class="scene-cross cross-b">+</span>
 </div>
