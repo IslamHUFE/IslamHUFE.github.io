@@ -703,6 +703,7 @@ html[data-theme="light"] .pcb-board:after{
 }
 
 </style>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
 </head>
 <body><a class="skip-link" href="#top">SKIP TO MAIN CONTENT</a>
 <header><nav class="wrap" aria-label="Main navigation">
@@ -731,13 +732,20 @@ html[data-theme="light"] .pcb-board:after{
 <aside class="hero-visual" aria-label="Interactive three-dimensional printed circuit board illustration">
 <div class="pcb-stage real-model-stage" id="pcb-stage">
   <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-  <iframe
+  <model-viewer
     class="real-pcb-frame"
-    src="https://pcbkit.io/embed/boards/gh/imshymike/c6dev/main/PCB/devboard/devboard.kicad_pcb?ui=none"
-    title="Interactive 3D model of the C6dev ESP32-C6 custom PCB"
+    src="/images/Gyroscope.glb"
+    alt="Interactive 3D model of a custom printed circuit board"
+    camera-controls
+    auto-rotate
+    rotation-per-second="16deg"
+    interaction-prompt="none"
+    shadow-intensity="1"
+    exposure="1"
+    environment-image="neutral"
+    camera-orbit="35deg 68deg 2.8m"
     loading="eager"
-    allow="fullscreen"
-    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    touch-action="pan-y"></model-viewer>
   <span class="float-label label-top">C6DEV · ESP32-C6 PCB <b>↗</b></span>
   <span class="float-label label-side">DRAG TO ROTATE · SCROLL TO ZOOM</span>
   <span class="scene-cross cross-a">+</span><span class="scene-cross cross-b">+</span>
