@@ -619,6 +619,70 @@ html[data-theme="light"] .float-label{background:#fbf8ef;box-shadow:0 8px 22px r
 @media(hover:hover) and (pointer:fine){.hero-visual:hover .pcb-board{filter:drop-shadow(28px 32px 22px rgba(0,0,0,.3))}}
 @media(prefers-reduced-motion:reduce){.pcb-board,.float-label{animation:none!important}.pcb-board{transition:none!important}}
 
+
+/* --- More dimensional, solid PCB model --- */
+.pcb-board{
+  width:min(292px,90%);
+  transform:rotateX(calc(43deg + var(--my))) rotateZ(-28deg) rotateY(var(--mx));
+  transform-style:preserve-3d;
+  animation:pcb-hover 7s ease-in-out infinite;
+}
+.pcb-board:before{
+  transform:translateZ(0);
+  border:1px solid #91b99a;
+  border-radius:9px;
+  box-shadow:inset 0 0 0 5px rgba(7,25,21,.28),inset 0 0 35px rgba(0,0,0,.25);
+}
+.pcb-board:after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  border-radius:9px;
+  background:linear-gradient(145deg,#173d34,#0b211d);
+  border:1px solid #77977d;
+  transform:translateZ(-15px);
+  box-shadow:0 0 0 1px #0c211c,0 3px 0 #0d2922,0 6px 0 #102e25,0 9px 0 #16392d,0 12px 0 #1c4434,0 15px 0 #244d3b;
+}
+.pcb-edge{transform:translateZ(2px);border-width:2px}
+.pcb-traces{transform:translateZ(3px)}
+.pcb-chip{
+  transform:translateZ(24px);
+  width:31%;height:39%;
+  box-shadow:0 2px 0 #59645c,0 5px 0 #252e2a,0 8px 0 #111a17,0 13px 15px rgba(0,0,0,.45);
+  border-radius:5px;
+}
+.pcb-chip:before,.pcb-chip:after{height:7px;left:-8px;right:-8px;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.pcb-via{transform:translateZ(5px);box-shadow:0 2px 0 #725b37,0 0 0 2px rgba(10,29,24,.5)}
+.pcb-port{
+  width:28px;height:23px;transform:translateZ(17px);
+  border-radius:4px;
+  box-shadow:0 3px 0 #8b7549,0 6px 0 #54452e,0 9px 0 #2d332c,0 12px 8px rgba(0,0,0,.35);
+}
+.pcb-cap{
+  width:17px;height:23px;transform:translateZ(18px);
+  box-shadow:0 3px 0 #717a75,0 6px 0 #353d3a,0 9px 9px rgba(0,0,0,.3);
+}
+.pcb-ic{
+  width:30px;height:25px;transform:translateZ(16px);
+  box-shadow:0 3px 0 #68736b,0 6px 0 #29332d,0 9px 9px rgba(0,0,0,.35);
+}
+.pcb-label{transform:translateZ(5px)}
+.hero-visual .profile-card{
+  display:block;color:inherit;text-decoration:none;cursor:pointer;
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+}
+.hero-visual .profile-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--accent);
+  box-shadow:11px 12px 0 rgba(23,29,29,.75);
+}
+.hero-visual .profile-card:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+@media(max-width:900px){.pcb-board{width:min(255px,90%)}}
+@media(max-width:620px){.pcb-board{width:235px}}
+html[data-theme="light"] .pcb-board:after{
+  background:linear-gradient(145deg,#315d4d,#183d32);
+  border-color:#6c9276;
+  box-shadow:0 0 0 1px #183d32,0 3px 0 #173b30,0 6px 0 #1c4435,0 9px 0 #244e3b,0 12px 0 #2a5942,0 15px 0 #32634a;
+}
+
 </style>
 </head>
 <body><a class="skip-link" href="#top">SKIP TO MAIN CONTENT</a>
@@ -661,10 +725,10 @@ html[data-theme="light"] .float-label{background:#fbf8ef;box-shadow:0 8px 22px r
   <span class="float-label label-side">HARDWARE / 3D</span>
   <span class="scene-cross cross-a">+</span><span class="scene-cross cross-b">+</span>
 </div>
-<div class="profile-card">
+<a class="profile-card" href="https://github.com/IslamHUFE" target="_blank" rel="noopener noreferrer" aria-label="Visit Islam Tarek Moawad's GitHub profile">
   <div class="avatar-wrap"><img src="https://github.com/IslamHUFE.png?size=480" alt="Islam Tarek Moawad GitHub profile picture"></div>
-  <div class="profile-caption"><strong>Islam Tarek Moawad</strong><span>GITHUB PROFILE</span></div>
-</div>
+  <div class="profile-caption"><strong>Islam Tarek Moawad</strong><span>GITHUB ↗</span></div>
+</a>
 </aside>
 </div>
 <section id="about" class="wrap">
