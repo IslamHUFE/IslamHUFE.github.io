@@ -749,28 +749,149 @@ html[data-theme="light"] .pcb-board:after{
 }
 
 
-/* Full-page 3D model: scroll is the only camera input. */
+/* Scroll-led product scene: model first, architectural wall reveal second. */
 .site-model-background{
   position:fixed;inset:0;width:100%;height:100vh;height:100svh;
-  z-index:0;overflow:hidden;pointer-events:none;opacity:.58;
-  contain:paint;will-change:opacity;
+  z-index:0;overflow:hidden;pointer-events:none;opacity:1;
+  isolation:isolate;perspective:1500px;contain:paint;
 }
 .site-model-background::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
+  content:"";position:absolute;inset:0;z-index:5;pointer-events:none;
   background:
-    linear-gradient(90deg,rgba(8,9,10,.34),rgba(8,9,10,.06) 48%,rgba(8,9,10,.30)),
-    linear-gradient(180deg,rgba(8,9,10,.18),transparent 35%,rgba(8,9,10,.36));
+    radial-gradient(ellipse at 50% 43%,transparent 18%,rgba(5,8,8,.16) 76%),
+    linear-gradient(90deg,rgba(8,9,10,.30),transparent 48%,rgba(8,9,10,.24)),
+    linear-gradient(180deg,rgba(8,9,10,.12),transparent 38%,rgba(8,9,10,.34));
 }
 .site-model{
+  position:absolute;inset:0;z-index:1;
   display:block;width:100%;height:100%;border:0;background:transparent;
   pointer-events:none;--poster-color:transparent;
+  transform:translate3d(0,0,0) scale(1);
+  transform-origin:50% 50%;
+  opacity:.68;filter:drop-shadow(0 26px 38px rgba(0,0,0,.22));
+  will-change:transform,opacity,filter;
 }
-html[data-theme="light"] .site-model-background{opacity:.24}
+.site-wall{
+  position:absolute;inset:0;z-index:3;overflow:hidden;
+  opacity:0;transform:translate3d(0,106%,0) perspective(1500px) rotateX(1.5deg);
+  transform-origin:50% 100%;backface-visibility:hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(163,184,168,.13),transparent 48%),
+    linear-gradient(120deg,#252d2b 0%,#1b2220 42%,#111715 100%);
+  box-shadow:0 -26px 70px rgba(0,0,0,.34);
+  will-change:transform,opacity;
+}
+.site-wall__face{
+  position:absolute;inset:clamp(18px,3.2vw,48px);
+  border:1px solid rgba(211,224,211,.20);
+  background:
+    linear-gradient(90deg,transparent 0 24.92%,rgba(220,231,220,.055) 25%,transparent 25.08% 49.92%,rgba(220,231,220,.055) 50%,transparent 50.08% 74.92%,rgba(220,231,220,.055) 75%,transparent 75.08%),
+    linear-gradient(180deg,rgba(255,255,255,.035),transparent 22%,rgba(0,0,0,.12)),
+    repeating-linear-gradient(0deg,transparent 0 47px,rgba(226,236,225,.025) 48px,transparent 49px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -30px 70px rgba(0,0,0,.13);
+}
+.site-wall__face::before,.site-wall__face::after{
+  content:"";position:absolute;top:0;bottom:0;width:1px;
+  background:linear-gradient(180deg,transparent,rgba(215,229,215,.13) 18%,rgba(215,229,215,.045) 82%,transparent);
+}
+.site-wall__face::before{left:25%}.site-wall__face::after{right:25%}
+.site-wall__inset{
+  position:absolute;inset:clamp(18px,3.4vw,52px);
+  border:1px solid rgba(211,224,211,.09);
+  box-shadow:inset 0 0 42px rgba(0,0,0,.10);
+}
+.site-wall__index,.site-wall__micro,.site-wall__code{
+  position:absolute;color:rgba(223,232,221,.56);
+  font:9px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;
+}
+.site-wall__index{top:18px;left:20px}
+.site-wall__index b{color:#df946f;font-weight:500}
+.site-wall__micro{top:18px;right:20px;text-align:right;font-size:8px}
+.site-wall__code{bottom:18px;right:20px;text-align:right;font-size:8px}
+.site-wall__blueprint{
+  position:absolute;left:50%;top:50%;width:min(38vw,440px);height:min(26vh,210px);
+  transform:translate(-50%,-50%);
+  border:1px solid rgba(204,220,205,.13);
+  background:
+    linear-gradient(90deg,transparent 49.8%,rgba(214,228,214,.12) 50%,transparent 50.2%),
+    linear-gradient(0deg,transparent 49.8%,rgba(214,228,214,.12) 50%,transparent 50.2%),
+    repeating-linear-gradient(90deg,transparent 0 23px,rgba(214,228,214,.045) 24px,transparent 25px),
+    repeating-linear-gradient(0deg,transparent 0 23px,rgba(214,228,214,.045) 24px,transparent 25px);
+  opacity:.78;
+}
+.site-wall__blueprint span{
+  position:absolute;width:10px;height:10px;border:1px solid rgba(229,145,106,.58);
+  border-radius:50%;box-shadow:0 0 16px rgba(229,145,106,.18);
+}
+.site-wall__blueprint span:nth-child(1){left:18%;top:23%}
+.site-wall__blueprint span:nth-child(2){right:18%;top:23%}
+.site-wall__blueprint span:nth-child(3){left:18%;bottom:23%}
+.site-wall__blueprint span:nth-child(4){right:18%;bottom:23%}
+.site-wall__lower-mark{
+  position:absolute;left:20px;bottom:18px;display:flex;gap:5px;align-items:flex-end;height:18px;
+}
+.site-wall__lower-mark i{display:block;width:2px;background:rgba(223,148,111,.7)}
+.site-wall__lower-mark i:nth-child(1),.site-wall__lower-mark i:nth-child(5){height:7px}
+.site-wall__lower-mark i:nth-child(2),.site-wall__lower-mark i:nth-child(4){height:12px}
+.site-wall__lower-mark i:nth-child(3){height:18px}
+.site-wall__leading-edge{
+  position:absolute;left:0;right:0;top:0;height:13px;
+  background:linear-gradient(180deg,#65716b 0%,#303a35 50%,#111715 100%);
+  border-bottom:1px solid rgba(238,246,233,.28);
+  box-shadow:0 12px 28px rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.15) inset;
+}
+.site-wall__light{
+  position:absolute;top:13px;left:50%;width:clamp(100px,16vw,220px);height:2px;
+  transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,#e39770 18%,#e39770 82%,transparent);
+  box-shadow:0 0 16px rgba(227,151,112,.56);
+}
+.site-wall__fastener{
+  position:absolute;top:clamp(34px,5vw,66px);width:7px;height:7px;border-radius:50%;
+  border:1px solid rgba(223,232,221,.32);background:#202824;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.2),0 1px 4px rgba(0,0,0,.4);
+}
+.site-wall__fastener--left{left:clamp(30px,4.5vw,68px)}
+.site-wall__fastener--right{right:clamp(30px,4.5vw,68px)}
 html[data-theme="light"] .site-model-background::after{
   background:
-    linear-gradient(90deg,rgba(238,233,222,.48),rgba(238,233,222,.12) 50%,rgba(238,233,222,.42)),
-    linear-gradient(180deg,rgba(238,233,222,.22),transparent 40%,rgba(238,233,222,.44));
+    radial-gradient(ellipse at 50% 43%,transparent 18%,rgba(76,70,57,.08) 76%),
+    linear-gradient(90deg,rgba(238,233,222,.34),transparent 48%,rgba(238,233,222,.26)),
+    linear-gradient(180deg,rgba(238,233,222,.10),transparent 38%,rgba(238,233,222,.28));
 }
+html[data-theme="light"] .site-model{opacity:.36;filter:drop-shadow(0 24px 32px rgba(62,54,41,.16))}
+html[data-theme="light"] .site-wall{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.9),transparent 48%),
+    linear-gradient(120deg,#e2ddcf 0%,#d6d0c1 48%,#c8c1b1 100%);
+  box-shadow:0 -26px 70px rgba(73,64,49,.16);
+}
+html[data-theme="light"] .site-wall__face{
+  border-color:rgba(80,75,62,.19);
+  background:
+    linear-gradient(90deg,transparent 0 24.92%,rgba(80,75,62,.07) 25%,transparent 25.08% 49.92%,rgba(80,75,62,.07) 50%,transparent 50.08% 74.92%,rgba(80,75,62,.07) 75%,transparent 75.08%),
+    linear-gradient(180deg,rgba(255,255,255,.34),transparent 22%,rgba(84,74,56,.06)),
+    repeating-linear-gradient(0deg,transparent 0 47px,rgba(80,75,62,.035) 48px,transparent 49px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -30px 70px rgba(84,74,56,.06);
+}
+html[data-theme="light"] .site-wall__inset{border-color:rgba(80,75,62,.10)}
+html[data-theme="light"] .site-wall__index,
+html[data-theme="light"] .site-wall__micro,
+html[data-theme="light"] .site-wall__code{color:rgba(54,57,49,.58)}
+html[data-theme="light"] .site-wall__blueprint{border-color:rgba(80,75,62,.16)}
+html[data-theme="light"] .site-wall__blueprint{
+  background:
+    linear-gradient(90deg,transparent 49.8%,rgba(80,75,62,.14) 50%,transparent 50.2%),
+    linear-gradient(0deg,transparent 49.8%,rgba(80,75,62,.14) 50%,transparent 50.2%),
+    repeating-linear-gradient(90deg,transparent 0 23px,rgba(80,75,62,.07) 24px,transparent 25px),
+    repeating-linear-gradient(0deg,transparent 0 23px,rgba(80,75,62,.07) 24px,transparent 25px);
+}
+html[data-theme="light"] .site-wall__leading-edge{
+  background:linear-gradient(180deg,#f7f2e6 0%,#d0c9b9 55%,#b8b09e 100%);
+  border-bottom-color:rgba(75,71,60,.24);
+  box-shadow:0 12px 28px rgba(73,64,49,.16),0 1px 0 rgba(255,255,255,.75) inset;
+}
+html[data-theme="light"] .site-wall__fastener{background:#cbc4b4;border-color:rgba(60,58,49,.28)}
 .skip-link,main,footer{position:relative;z-index:1}
 .hero-visual{
   min-height:0;height:auto;display:flex;flex-direction:column;
@@ -812,13 +933,29 @@ html[data-theme="light"] .site-model-background::after{
     alt=""
     loading="eager"
     interaction-prompt="none"
-    shadow-intensity="0.8"
+    shadow-intensity="0.9"
     exposure="1"
     environment-image="neutral"
-    camera-orbit="35deg 68deg 2.3m"
+    camera-orbit="35deg 68deg 2.5m"
     field-of-view="35deg"></model-viewer>
-</div>
-<a class="skip-link" href="#top">SKIP TO MAIN CONTENT</a>
+  <div class="site-wall" id="site-wall" aria-hidden="true">
+    <div class="site-wall__face">
+      <div class="site-wall__inset">
+        <span class="site-wall__index">STRUCTURAL ASSEMBLY <b> / 01</b></span>
+        <span class="site-wall__micro">MATERIAL / GRAPHITE ALLOY</span>
+        <div class="site-wall__blueprint" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="site-wall__lower-mark"><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="site-wall__code">HW—01&nbsp; / &nbsp;PRECISION INTEGRATION</span>
+      </div>
+    </div>
+    <div class="site-wall__leading-edge"></div>
+    <div class="site-wall__light"></div>
+    <span class="site-wall__fastener site-wall__fastener--left"></span>
+    <span class="site-wall__fastener site-wall__fastener--right"></span>
+  </div>
+</div><a class="skip-link" href="#top">SKIP TO MAIN CONTENT</a>
 <header><nav class="wrap" aria-label="Main navigation">
 <a class="brand" href="#top">ISLAM TAREK <span>—</span> ENGINEERING</a>
 <div class="navlinks" id="site-nav"><a href="#work">WORK</a><a href="#capabilities">CAPABILITIES</a><a href="#about">ABOUT</a><a href="#experience">EXPERIENCE</a><a href="#contact">CONTACT</a></div>
@@ -1054,35 +1191,55 @@ if(themeToggle){
 
 
 
-/* Scroll-driven 3D rotation and progressive fade; no pointer or touch camera controls. */
+/* A short, reversible scroll story: the model recedes behind an architectural wall. */
 const siteModel=document.getElementById("site-model");
 const siteModelBackground=document.getElementById("site-model-background");
-if(siteModel&&siteModelBackground){
+const siteWall=document.getElementById("site-wall");
+if(siteModel&&siteModelBackground&&siteWall){
   let sceneFrame=0;
   const clamp01=value=>Math.min(1,Math.max(0,value));
-  const updateSiteModel=()=>{
+  const smoothstep=value=>{const t=clamp01(value);return t*t*(3-2*t);};
+  const updateSiteScene=()=>{
     sceneFrame=0;
     const scrollTop=Math.max(0,window.scrollY||0);
-    const scrollRange=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
-    const pageProgress=clamp01(scrollTop/scrollRange);
-    const rotation=35+pageProgress*540;
-    siteModel.setAttribute("camera-orbit",rotation.toFixed(2)+"deg 68deg 2.3m");
-    const fadeProgress=clamp01(scrollTop/2100);
-    const easedFade=1-(fadeProgress*fadeProgress*(3-2*fadeProgress));
-    const baseOpacity=document.documentElement.getAttribute("data-theme")==="light" ? 0.24 : 0.58;
-    siteModelBackground.style.opacity=(baseOpacity*easedFade).toFixed(3);
+
+    // The first chapter is deliberately short, so the scene does not obstruct reading.
+    const turnProgress=clamp01(scrollTop/1180);
+    const wallProgress=smoothstep((scrollTop-160)/1040);
+    const exitProgress=smoothstep((scrollTop-1260)/620);
+
+    // Rotate while the visitor enters the scene, then let the wall take over.
+    const rotation=35+turnProgress*285;
+    const distance=2.5+wallProgress*.95;
+    siteModel.setAttribute("camera-orbit",rotation.toFixed(2)+"deg 68deg "+distance.toFixed(2)+"m");
+
+    // The model rises slightly and recedes as the wall moves in front of it.
+    const modelScale=1-wallProgress*.12;
+    siteModel.style.transform="translate3d(0,"+(-wallProgress*4.5).toFixed(2)+"vh,0) scale("+modelScale.toFixed(3)+")";
+    const modelReveal=1-smoothstep((wallProgress-.12)/.78);
+    siteModel.style.opacity=(modelReveal*(1-exitProgress)*.68).toFixed(3);
+    siteModel.style.filter="drop-shadow(0 26px 38px rgba(0,0,0,"+(0.22*(1-wallProgress*.55)).toFixed(3)+")) blur("+(wallProgress*1.25).toFixed(2)+"px)";
+
+    // A machined wall rises from below the viewport and fully occludes the model.
+    const wallY=(1-wallProgress)*106;
+    siteWall.style.transform="translate3d(0,"+wallY.toFixed(2)+"%,0) perspective(1500px) rotateX(1.5deg)";
+    siteWall.style.opacity=(wallProgress*(1-exitProgress)).toFixed(3);
+    siteModelBackground.style.opacity=(1-exitProgress).toFixed(3);
   };
-  const requestSiteModelUpdate=()=>{
-    if(!sceneFrame)sceneFrame=requestAnimationFrame(updateSiteModel);
+  const requestSiteSceneUpdate=()=>{
+    if(!sceneFrame)sceneFrame=requestAnimationFrame(updateSiteScene);
   };
-  window.addEventListener("scroll",requestSiteModelUpdate,{passive:true});
-  window.addEventListener("resize",requestSiteModelUpdate,{passive:true});
-  const themeObserver=new MutationObserver(requestSiteModelUpdate);
-  themeObserver.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
-  requestSiteModelUpdate();
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    siteModelBackground.style.display="none";
+  }else{
+    window.addEventListener("scroll",requestSiteSceneUpdate,{passive:true});
+    window.addEventListener("resize",requestSiteSceneUpdate,{passive:true});
+    requestSiteSceneUpdate();
+  }
 }
 
-/* Scroll-linked model replaces manual 3D interaction. */
+/* Scroll-led wall reveal replaces the generic background spin. */
+
 
 </script>
 </body>
