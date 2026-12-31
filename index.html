@@ -1069,7 +1069,7 @@ if(siteModel&&siteModelBackground){
     siteModel.setAttribute("camera-orbit",rotation.toFixed(2)+"deg 68deg 2.3m");
     const fadeProgress=clamp01(scrollTop/2100);
     const easedFade=1-(fadeProgress*fadeProgress*(3-2*fadeProgress));
-    const baseOpacity=document.documentElement.getAttribute("data-theme")==="light"?.24:.58;
+    const baseOpacity=document.documentElement.getAttribute("data-theme")==="light" ? 0.24 : 0.58;
     siteModelBackground.style.opacity=(baseOpacity*easedFade).toFixed(3);
   };
   const requestSiteModelUpdate=()=>{
