@@ -586,7 +586,8 @@ html[data-theme="light"] body{background:var(--paper)!important;background-image
 body::before{display:none!important}
 body::after{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.16;mix-blend-mode:soft-light;background-size:160px 160px}
 html[data-theme="light"] body::after{opacity:.19;mix-blend-mode:multiply}
-header,main,footer{position:relative;z-index:1}
+header{position:sticky;top:0;z-index:20}
+main,footer{position:relative;z-index:1}
 header{background:var(--paper)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .skip-link{z-index:100}
 .profile-card,.project,.approach article,.capability,.deliverables,
