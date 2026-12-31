@@ -932,6 +932,241 @@ html[data-theme="light"] .site-wall__fastener{background:#cbc4b4;border-color:rg
   .site-model-background{will-change:auto}
 }
 
+
+/* --- Paper-first visual system: flat inks, visible paper grain, no gradients --- */
+:root{
+  color-scheme:dark;
+  --paper:#181815;
+  --white:#22211d;
+  --ink:#eee9dd;
+  --muted:#b2aa9c;
+  --line:#464239;
+  --accent:#d18a66;
+  --green:#a9b89e;
+  --surface:#22211d;
+  --surface-raised:#282720;
+  --surface-soft:#1e1d19;
+  --body-copy:#cbc2b3;
+  --tag-copy:#c9bfaf;
+  --tag-border:#514b40;
+  --header-glass:#181815;
+  --shadow:rgba(0,0,0,.22);
+  --shadow-paper:rgba(0,0,0,.22);
+}
+html[data-theme="light"]{
+  color-scheme:light;
+  --paper:#eee8da;
+  --white:#f7f2e7;
+  --ink:#302d26;
+  --muted:#736b5e;
+  --line:#d0c6b5;
+  --accent:#9e573a;
+  --green:#60765a;
+  --surface:#f7f2e7;
+  --surface-raised:#f1eadc;
+  --surface-soft:#e8e0d1;
+  --body-copy:#5d564a;
+  --tag-copy:#6c6255;
+  --tag-border:#d0c6b6;
+  --header-glass:#eee8da;
+  --shadow:rgba(73,60,42,.10);
+  --shadow-paper:rgba(73,60,42,.12);
+}
+html,body{background:var(--paper)!important}
+body{
+  background-color:var(--paper)!important;
+  background-image:none!important;
+  color:var(--ink);
+}
+html[data-theme="light"] body{
+  background-color:var(--paper)!important;
+  background-image:none!important;
+}
+body::after{
+  z-index:19;
+  opacity:.24;
+  mix-blend-mode:soft-light;
+  background-size:150px 150px;
+}
+html[data-theme="light"] body::after{
+  opacity:.13;
+  mix-blend-mode:multiply;
+}
+header{
+  background:var(--paper)!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  border-bottom:1px solid var(--line)!important;
+}
+.profile-card,.project,.approach article,.capability,.deliverables,
+.experience article,.skill,.project-cta,.contact-box{
+  background-color:var(--surface)!important;
+  background-image:none!important;
+  border:1px solid var(--line);
+  box-shadow:3px 3px 0 var(--shadow-paper);
+}
+.approach article,.capability,.deliverables{background-color:var(--surface)!important}
+.project-cta,.contact-box{background-color:var(--surface-raised)!important}
+.project:hover,.approach article:hover,.capability:hover,
+.experience article:hover,.skill:hover{
+  transform:translateY(-2px);
+  border-color:var(--accent);
+  box-shadow:4px 4px 0 var(--shadow-paper);
+}
+.profile-card{background-color:var(--surface)!important}
+.profile-card:hover{
+  transform:translateY(-2px);
+  box-shadow:4px 4px 0 var(--shadow-paper);
+}
+.project-media{
+  background:var(--surface-soft)!important;
+  border-bottom:1px solid var(--line);
+}
+.project-placeholder{
+  background:var(--surface-soft)!important;
+}
+.project-placeholder::before,.project-placeholder::after{background:none!important}
+.button{
+  background-color:transparent;
+  background-image:none!important;
+  border:1px solid var(--line);
+  box-shadow:none;
+}
+.button.primary{
+  background:var(--accent)!important;
+  border-color:var(--accent)!important;
+  color:#fff!important;
+}
+.button:hover{
+  background:var(--ink)!important;
+  color:var(--paper)!important;
+  border-color:var(--ink)!important;
+}
+.button.primary:hover{
+  background:var(--accent)!important;
+  color:#fff!important;
+  filter:brightness(.92);
+}
+.filter{background:transparent!important;border:1px solid var(--line)}
+.filter:hover,.filter.active{
+  background:var(--ink)!important;color:var(--paper)!important;border-color:var(--ink)!important;
+}
+.cap-tags span,.deliverable-list span,.tag{
+  background:transparent!important;border-color:var(--tag-border);
+}
+.contact-box{color:var(--ink)}
+.contact-box .eyebrow,.contact-box p{color:var(--muted)}
+html[data-theme="light"] .profile-card,
+html[data-theme="light"] .project,
+html[data-theme="light"] .experience article,
+html[data-theme="light"] .skill,
+html[data-theme="light"] .approach article,
+html[data-theme="light"] .capability,
+html[data-theme="light"] .deliverables,
+html[data-theme="light"] .project-cta,
+html[data-theme="light"] .contact-box{
+  background:var(--surface)!important;
+  background-image:none!important;
+  border-color:var(--line)!important;
+  box-shadow:3px 3px 0 var(--shadow-paper);
+}
+html[data-theme="light"] .project-media,
+html[data-theme="light"] .project-placeholder{background:var(--surface-soft)!important}
+html[data-theme="light"] .contact-links .button{color:var(--ink)}
+html[data-theme="light"] .contact-links .button.primary{color:#fff}
+html[data-theme="light"] .back-to-top{
+  background:var(--surface)!important;
+  color:var(--ink);border-color:var(--line);box-shadow:2px 2px 0 var(--shadow-paper);
+}
+html[data-theme="light"] .menu-toggle{background:var(--surface)!important;color:var(--ink)}
+.theme-toggle{background:var(--surface)!important;box-shadow:none!important}
+.navlinks.is-open{background:var(--paper)!important;backdrop-filter:none!important}
+.project,.profile-card,.approach article,.capability,.skill,.experience article,
+.project-cta,.contact-box,.deliverables{border-radius:0}
+.project:hover{transform:translateY(-2px)}
+.reveal{transform:translateY(12px)}
+/* A flat paper sheet replaces the decorative metal-gradient wall. */
+.site-model-background::after{background:transparent!important}
+.site-model{
+  filter:none!important;
+  opacity:.68;
+}
+.site-wall{
+  background:var(--paper)!important;
+  background-image:none!important;
+  border-top:2px solid var(--ink);
+  box-shadow:none!important;
+}
+.site-wall__face{
+  inset:clamp(18px,3vw,42px);
+  border:1px solid var(--line);
+  background:var(--paper)!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+.site-wall__face::before,.site-wall__face::after{
+  background:var(--line)!important;
+}
+.site-wall__inset{
+  inset:clamp(20px,4vw,58px);
+  border:1px solid var(--line);
+  box-shadow:none!important;
+}
+.site-wall__index,.site-wall__micro,.site-wall__code{color:var(--muted)!important}
+.site-wall__index b{color:var(--accent)}
+.site-wall__blueprint{
+  width:min(42vw,480px);height:min(30vh,240px);
+  border:1px solid var(--line);
+  background:none!important;
+  opacity:.75;
+}
+.site-wall__blueprint::before,.site-wall__blueprint::after{
+  content:"";position:absolute;background:var(--line);
+}
+.site-wall__blueprint::before{left:50%;top:0;bottom:0;width:1px}
+.site-wall__blueprint::after{top:50%;left:0;right:0;height:1px}
+.site-wall__blueprint span{
+  border-color:var(--accent);box-shadow:none!important;background:var(--paper);
+}
+.site-wall__center{
+  position:absolute;inset:50% auto auto 50%;
+  transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  white-space:nowrap;text-align:center;
+}
+.site-wall__center strong{
+  font:800 clamp(5rem,12vw,10rem)/.8 "Manrope",sans-serif;
+  letter-spacing:-.1em;color:var(--line);opacity:.34;
+}
+.site-wall__center span{
+  color:var(--accent);font:9px "DM Mono",monospace;letter-spacing:.2em;
+}
+.site-wall__leading-edge{
+  height:2px;background:var(--ink)!important;
+  border:0;box-shadow:none!important;
+}
+.site-wall__light{display:none!important}
+.site-wall__fastener{
+  background:var(--paper)!important;border-color:var(--muted);
+  box-shadow:none!important;
+}
+html[data-theme="light"] .site-wall{
+  background:var(--paper)!important;
+}
+html[data-theme="light"] .site-wall__face,
+html[data-theme="light"] .site-wall__inset{
+  background:var(--paper)!important;border-color:var(--line)!important;
+}
+html[data-theme="light"] .site-wall__blueprint span{background:var(--paper)}
+@media(max-width:620px){
+  .site-wall__face{inset:12px}
+  .site-wall__inset{inset:14px}
+  .site-wall__blueprint{width:64vw;height:20vh}
+  .site-wall__center strong{font-size:6rem}
+  .site-wall__center span{font-size:7px;letter-spacing:.12em}
+  .site-wall__index,.site-wall__micro,.site-wall__code{font-size:7px;letter-spacing:.08em}
+}
+
 </style>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
 </head>
@@ -951,13 +1186,17 @@ html[data-theme="light"] .site-wall__fastener{background:#cbc4b4;border-color:rg
   <div class="site-wall" id="site-wall" aria-hidden="true">
     <div class="site-wall__face">
       <div class="site-wall__inset">
-        <span class="site-wall__index">STRUCTURAL ASSEMBLY <b> / 01</b></span>
-        <span class="site-wall__micro">MATERIAL / GRAPHITE ALLOY</span>
+        <span class="site-wall__index">FIELD NOTE <b> / 01</b></span>
+        <span class="site-wall__micro">HARDWARE / SYSTEMS</span>
         <div class="site-wall__blueprint" aria-hidden="true">
           <span></span><span></span><span></span><span></span>
         </div>
+        <div class="site-wall__center">
+          <strong>01</strong>
+          <span>ENGINEERING / IN MOTION</span>
+        </div>
         <div class="site-wall__lower-mark"><i></i><i></i><i></i><i></i><i></i></div>
-        <span class="site-wall__code">HW—01&nbsp; / &nbsp;PRECISION INTEGRATION</span>
+        <span class="site-wall__code">DESIGN&nbsp; / &nbsp;ANALYSIS&nbsp; / &nbsp;INTEGRATION</span>
       </div>
     </div>
     <div class="site-wall__leading-edge"></div>
