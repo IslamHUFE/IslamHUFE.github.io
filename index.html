@@ -3,27 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" id="theme-color" content="#111214">
-<script>
-(function(){
-  var saved=null;
-  try{saved=localStorage.getItem("portfolio-theme");}catch(e){}
-  var systemDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
-  var theme=(saved==="light"||saved==="dark")?saved:(systemDark?"dark":"light");
-  document.documentElement.setAttribute("data-theme",theme);
-  document.documentElement.setAttribute("data-theme-preference",(saved==="light"||saved==="dark")?"saved":"system");
-})();
-</script>
-<meta name="description" content="Islam Tarek Moawad — Electronics & Communications Engineering undergraduate at Helwan University, focused on PCB design, embedded hardware, engineering analysis, and technical instruction."><meta name="keywords" content="PCB Design, Hardware Design, Embedded Systems, Electronics Engineering, KiCad, Signal Integrity, Egypt"><meta property="og:image" content="https://github.com/IslamHUFE.png?size=480"><meta name="author" content="Islam Tarek Moawad">
+<meta name="theme-color" content="#0a0a0b">
+<title>Islam Tarek Moawad — Hardware &amp; Systems Engineering</title>
+<meta name="description" content="Islam Tarek Moawad — Electronics & Communications Engineering undergraduate at Helwan University, focused on PCB design, embedded hardware, engineering analysis, and technical instruction.">
+<meta name="keywords" content="PCB Design, Hardware Design, Embedded Systems, Electronics Engineering, KiCad, Signal Integrity, Egypt">
+<meta name="author" content="Islam Tarek Moawad">
 <meta property="og:title" content="Islam Tarek Moawad — Hardware & Systems Engineering">
 <meta property="og:description" content="PCB design, embedded hardware, electronics and engineering analysis.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://islamhufe.github.io/">
+<meta property="og:image" content="https://github.com/IslamHUFE.png?size=480">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Islam Tarek Moawad — Hardware & Systems Engineering">
 <meta name="twitter:description" content="PCB design, embedded hardware, electronics and engineering analysis.">
 <link rel="canonical" href="https://islamhufe.github.io/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -48,847 +47,372 @@
   ]
 }
 </script>
-<title>Islam Tarek Moawad — Hardware & Systems Engineering</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--paper:#08090a;--white:#111517;--ink:#edf0ec;--muted:#a0aaa4;--line:#2b3233;--accent:#e07856;--green:#9bb9a7;--max:1240px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}button{font:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--accent);color:#fff;padding:10px 14px}.skip-link:focus{top:10px}
-.wrap{width:min(var(--max),calc(100% - 80px));margin-inline:auto}nav.wrap{width:calc(100% - 88px);max-width:none}
-.mono,.eyebrow,.navlinks,.meta,.tag,.status,.small-label,.index{font-family:"DM Mono",monospace}
-.eyebrow,.small-label{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
-header{position:sticky;top:0;z-index:20;background:rgba(8,9,10,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav{height:72px;display:flex;align-items:center;justify-content:space-between}
-.brand{font:800 .86rem "Manrope",sans-serif;letter-spacing:-.035em}.brand span{color:var(--accent)}
-.navlinks{display:flex;gap:26px}.navlinks a{font-size:.65rem;letter-spacing:.08em;color:var(--muted)}.navlinks a:hover{color:var(--accent)}
-.hero{padding:76px 0 68px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(40px,5.5vw,76px);align-items:center;border-bottom:1px solid var(--line)}
-.hero-copy{max-width:760px;min-width:0}.hero h1{font:700 clamp(3.2rem,5.3vw,5.3rem)/.99 "Manrope",sans-serif;letter-spacing:-.085em;margin:13px 0 23px}
-.hero h1 span{color:var(--accent)}.hero-intro{font-size:1rem;line-height:1.8;color:#b0bab3;max-width:620px;margin:0}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:29px}
-.button{display:inline-flex;align-items:center;gap:11px;padding:11px 16px;border:1px solid #505a56;font: .7rem "DM Mono",monospace;letter-spacing:.035em;transition:.2s}
-.button:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
-.button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.button.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
-.profile-card{justify-self:center;width:min(100%,260px);padding:17px;background:var(--white);border:1px solid var(--line);box-shadow:8px 8px 0 #171d1d}
-.avatar-wrap{aspect-ratio:1;background:#1b2222;overflow:hidden}.avatar-wrap img{width:100%;height:100%;object-fit:cover;display:block}
-.profile-caption{display:flex;justify-content:space-between;align-items:center;padding-top:13px;gap:12px}
-.profile-caption strong{font:700 .82rem "Manrope",sans-serif}.profile-caption span{font:.58rem "DM Mono",monospace;color:var(--muted)}
-.hero-facts{display:flex;gap:25px;flex-wrap:wrap;margin-top:40px}
-.fact{padding-left:12px;border-left:2px solid var(--accent)}.fact strong{display:block;font:600 .78rem "Manrope",sans-serif}.fact span{display:block;font:.58rem "DM Mono",monospace;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}
-section{padding:72px 0;border-bottom:1px solid var(--line)}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:30px}
-.section-head h2{font:700 clamp(1.9rem,4vw,2.7rem)/1.1 "Manrope",sans-serif;letter-spacing:-.065em;margin:6px 0 0}
-.section-head>p{max-width:440px;color:var(--muted);font-size:.84rem;margin:0}
-.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(36px,5vw,76px)}
-.about-copy{max-width:740px;color:#b0bab3;font-size:.95rem}.about-copy p{margin:0 0 15px}
-.focus{border-top:1px solid var(--line)}.focus-row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.77rem}
-.focus-row span:first-child{color:var(--muted)}.focus-row span:last-child{text-align:right;font-weight:600}
-.approach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:38px}
-.approach article{display:flex;gap:16px;align-items:flex-start;padding:20px 18px;background:var(--surface);border:1px solid var(--line)}
-.approach-no{font: .68rem "DM Mono",monospace;color:var(--accent);padding-top:4px}
-.approach h3{font:700 .92rem "Manrope",sans-serif;margin:0 0 5px}
-.approach p{font-size:.76rem;color:var(--muted);line-height:1.7;margin:0}
-.capabilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.capability{padding:24px;background:var(--surface);border:1px solid var(--line);min-height:190px;display:flex;flex-direction:column}
-.cap-no{font:.65rem "DM Mono",monospace;color:var(--accent);letter-spacing:.08em}
-.capability h3{font:700 1.08rem "Manrope",sans-serif;letter-spacing:-.03em;margin:16px 0 8px}
-.capability p{font-size:.82rem;color:var(--muted);line-height:1.75;margin:0 0 17px}
-.cap-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
-.cap-tags span,.deliverable-list span{font:.58rem "DM Mono",monospace;color:#b8c2bb;border:1px solid var(--line);padding:5px 8px}
-.deliverables{margin-top:22px;padding:22px 24px;border:1px solid var(--line);background:#0d1112;display:grid;grid-template-columns:.7fr 1.3fr;gap:20px;align-items:center}
-.deliverables h3{font:700 1rem "Manrope",sans-serif;margin:5px 0 0}
-.deliverable-list{display:flex;gap:8px;flex-wrap:wrap}
-.project-cta{margin-top:24px;padding:25px 28px;background:#141a1a;border:1px solid #303a38;display:flex;justify-content:space-between;align-items:center;gap:22px}
-.project-cta h3{font:700 1.2rem "Manrope",sans-serif;margin:0 0 5px}
-.project-cta p{font-size:.8rem;color:var(--muted);margin:0}
-.project-cta .button{white-space:nowrap}
-.contact-details{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
-.contact-details a{font:.66rem "DM Mono",monospace;color:#b0bab3}.contact-details a:hover{color:var(--accent)}
-
-.filters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 22px}
-.filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:7px 11px;font:.62rem "DM Mono",monospace;cursor:pointer}
-.filter:hover,.filter.active{background:var(--ink);color:var(--white);border-color:var(--ink)}
-.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.project{min-width:0;background:var(--white);border:1px solid var(--line);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
-.project:hover{transform:translateY(-3px);box-shadow:5px 5px 0 #171d1d}.project[hidden]{display:none}
-.project-media{height:clamp(220px,19vw,285px);overflow:hidden;background:#171d1d;border-bottom:1px solid var(--line)}
-.project-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
-.project:hover .project-media img{transform:scale(1.025)}
-.project-body{padding:20px 22px 18px;display:flex;flex:1;flex-direction:column}
-.project-meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.meta{font-size:.6rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.status{font-size:.56rem;letter-spacing:.06em;text-transform:uppercase;color:var(--green);border:1px solid #bdc9bd;padding:3px 7px;white-space:nowrap}
-.status.progress{color:var(--accent);border-color:var(--accent)}
-.project h3{font:700 1.12rem "Manrope",sans-serif;letter-spacing:-.035em;margin:12px 0 6px}
-.project p{font-size:.8rem;color:var(--muted);margin:0;line-height:1.7}
-.project-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:13px;margin-top:auto;padding-top:14px;margin-top:18px}
-.tags{display:flex;gap:5px;flex-wrap:wrap}.tag{font-size:.56rem;color:#aab4ad;border:1px solid var(--line);padding:3px 6px}
-.project-link{font:.68rem "DM Mono",monospace;color:var(--accent);white-space:nowrap}
-.experience{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.experience article{background:var(--white);border:1px solid var(--line);padding:22px}
-.experience h3{font:700 .98rem "Manrope",sans-serif;margin:8px 0 5px}.experience p{font-size:.8rem;color:var(--muted);margin:0}
-.education{padding:21px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px}
-.education h3{font:700 1rem "Manrope",sans-serif;margin:0 0 4px}.education p{font-size:.8rem;color:var(--muted);margin:0}
-.certs{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line)}
-.cert{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;font-size:.78rem}
-.cert:nth-child(odd){padding-right:22px}.cert:nth-child(even){padding-left:22px;border-left:1px solid var(--line)}
-.cert span:last-child{color:var(--muted);font:.58rem "DM Mono",monospace;white-space:nowrap;text-align:right}
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
-.skill{padding:20px;background:var(--white);border:1px solid var(--line)}
-.skill h3{font:.63rem "DM Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin:0 0 8px}
-.skill p{font-size:.76rem;color:var(--muted);margin:0;line-height:1.9}
-.contact{padding:65px 0 80px;border-bottom:0}
-.contact-box{background:#151b1b;color:#f0f2ed;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:30px}
-.contact-box .eyebrow{color:#aeb9b1}.contact-box h2{font:700 clamp(1.8rem,4vw,2.7rem) "Manrope",sans-serif;letter-spacing:-.065em;margin:7px 0}
-.contact-box p{font-size:.8rem;color:#b0bab3;margin:0}.contact-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
-.contact-links .button{border-color:#59645e;color:#fff}.contact-links .button.primary{background:var(--accent);border-color:var(--accent)}
-footer{border-top:1px solid var(--line);padding:19px 0;color:var(--muted);font:.59rem "DM Mono",monospace;letter-spacing:.04em}
-.footer-inner{display:flex;justify-content:space-between;gap:16px}
-@media(max-width:900px){.capabilities{grid-template-columns:1fr 1fr}.deliverables{grid-template-columns:1fr}.project-cta{align-items:flex-start;flex-direction:column}nav.wrap{width:calc(100% - 40px)}.hero{grid-template-columns:minmax(0,1fr) 210px;gap:32px;padding:62px 0}.hero h1{font-size:clamp(3.1rem,6.3vw,4.8rem)}.profile-card{width:200px}.about-grid{grid-template-columns:1fr;gap:28px}.approach{grid-template-columns:1fr;gap:9px}.section-head{display:block}.section-head>p{margin-top:12px}.skills{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.capabilities{grid-template-columns:1fr}.capability{min-height:0}.project-cta{padding:22px}.wrap{width:calc(100% - 32px)}nav.wrap{width:calc(100% - 32px)}nav{height:62px}.navlinks{gap:12px}.navlinks a{font-size:.56rem}.brand{font-size:.72rem}.hero{grid-template-columns:1fr;padding:54px 0 45px}.hero h1{font-size:clamp(3.2rem,15vw,5rem)}.profile-card{justify-self:start;width:145px;padding:9px;grid-row:1}.profile-caption{padding-top:8px}.profile-caption strong{font-size:.68rem}.profile-caption span{font-size:.5rem}.hero-copy{font-size:.9rem}.hero-facts{gap:15px;margin-top:28px}.projects{grid-template-columns:1fr}.project-media{height:220px}.experience{grid-template-columns:1fr}.skills{grid-template-columns:1fr}.certs{grid-template-columns:1fr}.cert:nth-child(odd),.cert:nth-child(even){padding:12px 0;border-left:0}.contact-box{display:block;padding:26px}.contact-links{justify-content:flex-start;margin-top:20px}.footer-inner{display:block}.footer-inner span{display:block;margin-top:5px}.education{align-items:flex-start;flex-direction:column}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-
-/* --- Visual refinement: balanced proportions, depth and motion --- */
-:root{
-  --max:1160px;
-  --accent:#e58a68;
-  --ease:cubic-bezier(.22,.75,.25,1);
-}
-html{scroll-padding-top:84px}
-body{background:var(--paper)}
-.wrap{width:min(var(--max),calc(100% - clamp(32px,7vw,112px)))}
-nav.wrap{width:min(1320px,calc(100% - clamp(32px,6vw,96px)))}
-header{background:rgba(8,9,10,.82);backdrop-filter:blur(18px) saturate(140%)}
-nav{height:76px}
-.navlinks{gap:clamp(14px,2.2vw,30px)}
-.navlinks a{transition:color .22s ease}
-.hero{
-  min-height:min(720px,calc(100svh - 76px));
-  padding:clamp(64px,8vw,112px) 0 clamp(58px,7vw,92px);
-  grid-template-columns:minmax(0,1fr) minmax(210px,clamp(220px,25vw,300px));
-  gap:clamp(34px,7vw,104px);
-}
-.hero-copy{max-width:790px}
-.hero h1{font-size:clamp(3.35rem,6.1vw,6rem);line-height:.98}
-.hero-intro{max-width:640px;font-size:clamp(.94rem,1.15vw,1.05rem)}
-.profile-card{width:100%;max-width:300px;padding:clamp(12px,1.5vw,18px);box-shadow:12px 12px 0 rgba(23,29,29,.85);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
-.profile-card:hover{transform:translate(-4px,-5px);box-shadow:16px 16px 0 rgba(23,29,29,.85)}
-.avatar-wrap{aspect-ratio:1/1}
-section{padding:clamp(66px,7.5vw,96px) 0}
-.section-head{margin-bottom:clamp(26px,3.2vw,42px)}
-.section-head h2{max-width:760px}
-.approach{gap:16px}
-.approach article,.capability,.experience article,.skill{
-  border-radius:3px;transition:transform .35s var(--ease),border-color .35s ease,background .35s ease,box-shadow .35s ease;
-}
-.approach article:hover,.capability:hover,.experience article:hover,.skill:hover{
-  transform:translateY(-4px);border-color:#59635e;box-shadow:0 12px 32px rgba(0,0,0,.18)
-}
-.capabilities{gap:16px}
-.capability{min-height:210px;padding:clamp(22px,2.5vw,30px)}
-.projects{gap:clamp(16px,2vw,24px)}
-.project{border-radius:3px;overflow:hidden;transition:transform .35s var(--ease),border-color .35s ease,box-shadow .35s ease}
-.project:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(0,0,0,.25),5px 5px 0 #171d1d;border-color:#59635e}
-.project-media{height:auto;aspect-ratio:16/9;min-height:0}
-.project-media img{transition:transform .7s var(--ease),filter .5s ease}
-.project:hover .project-media img{transform:scale(1.045);filter:saturate(1.08)}
-.project-body{padding:clamp(18px,2vw,25px)}
-.project h3{font-size:clamp(1.04rem,1.5vw,1.2rem)}
-.project p{max-width:58ch}
-.project-bottom{align-items:flex-end}
-.filter{border-radius:2px;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
-.filter:active,.button:active{transform:translateY(1px)}
-.button{border-radius:2px;transition:transform .22s ease,background .22s ease,color .22s ease,border-color .22s ease}
-.button:hover{transform:translateY(-2px)}
-.project-cta,.contact-box{border-radius:3px}
-.contact-box{padding:clamp(26px,4vw,48px)}
-.education{padding-block:25px}
-.cert{transition:color .2s ease,padding-left .2s ease}
-.cert:hover{padding-left:8px}
-footer{padding:23px 0}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
-.reveal.is-visible{opacity:1;transform:translateY(0)}
-.reveal-delay-1{transition-delay:.08s}.reveal-delay-2{transition-delay:.16s}.reveal-delay-3{transition-delay:.24s}
-@media(min-width:1500px){.hero{min-height:700px}}
-@media(max-width:900px){
-  .hero{min-height:0;grid-template-columns:minmax(0,1fr) 200px;gap:34px;padding:70px 0}
-  .hero h1{font-size:clamp(3.1rem,7vw,5rem)}
-  .profile-card{width:100%;max-width:210px}
-  .projects{gap:16px}
-  .project-media{aspect-ratio:16/10}
-}
-@media(max-width:620px){
-  .wrap,nav.wrap{width:calc(100% - 36px)}
-  nav{height:auto;min-height:64px;gap:12px;align-items:center}
-  .brand{font-size:.69rem;white-space:nowrap}
-  .navlinks{gap:clamp(8px,2.5vw,14px);justify-content:flex-end;flex-wrap:wrap}
-  .navlinks a{font-size:.52rem;letter-spacing:.035em}
-  .hero{grid-template-columns:1fr;gap:25px;padding:48px 0 45px}
-  .profile-card{grid-row:auto;justify-self:start;width:clamp(124px,36vw,164px);max-width:none}
-  .hero h1{font-size:clamp(3.05rem,14.2vw,4.8rem)}
-  .hero-intro{font-size:.91rem}
-  .hero-facts{gap:14px}
-  .fact{min-width:calc(50% - 14px)}
-  section{padding:58px 0}
-  .section-head{margin-bottom:25px}
-  .project-media{aspect-ratio:16/10;height:auto}
-  .project-body{padding:18px}
-  .project-bottom{align-items:flex-start;flex-direction:column}
-  .project-link{margin-top:2px}
-  .approach article{padding:17px}
-  .contact-box{padding:25px 21px}
-}
-@media(max-width:390px){
-  .navlinks{gap:7px}
-  .navlinks a{font-size:.48rem}
-  .hero h1{font-size:2.9rem}
-  .hero-actions .button{padding:10px 11px;font-size:.62rem}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .reveal{opacity:1;transform:none}
-}
-
-
-/* Desktop hero vertical alignment refinement */
-@media (min-width: 901px){
-  .hero{
-    min-height: 620px;
-    padding-top: 42px;
-    padding-bottom: 48px;
-  }
-}
-
-/* Navigation, accessibility and interaction refinements */
-.menu-toggle{
-  display:none;align-items:center;justify-content:center;
-  width:40px;height:40px;padding:0;border:1px solid var(--line);
-  background:var(--white);color:var(--ink);font:1.15rem "DM Mono",monospace;
-  cursor:pointer;border-radius:2px;
-}
-.menu-toggle:hover{border-color:var(--accent);color:var(--accent)}
-.navlinks a.is-active{color:var(--accent)}
-.filter-count{margin:-10px 0 18px;color:var(--muted);font:.62rem "DM Mono",monospace;letter-spacing:.04em}
-.project-placeholder{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
-  background:var(--surface-soft);
-}
-.placeholder-mark{font:800 clamp(3rem,7vw,5rem)/1 "Manrope",sans-serif;letter-spacing:-.09em;color:var(--accent)}
-.placeholder-caption{font:.58rem "DM Mono",monospace;letter-spacing:.16em;color:#aab4ad}
-.project-role{margin-top:10px!important;font-size:.69rem!important;color:#c1c9c3!important}
-.project-role strong{font:.58rem "DM Mono",monospace;letter-spacing:.08em;color:var(--accent);margin-right:7px}
-.back-to-top{
-  position:fixed;right:22px;bottom:22px;z-index:30;
-  width:43px;height:43px;border:1px solid #59635e;border-radius:2px;
-  background:rgba(17,21,23,.92);color:var(--ink);font:1.2rem "DM Mono",monospace;
-  cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);
-  transition:opacity .25s ease,visibility .25s ease,transform .25s ease,border-color .2s ease,color .2s ease;
-  backdrop-filter:blur(12px);
-}
-.back-to-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
-.back-to-top:hover{border-color:var(--accent);color:var(--accent)}
-@media(min-width:901px){.skill.teaching{grid-column:1/-1}}
-@media(max-width:620px){
-  nav{position:relative}
-  .menu-toggle{display:inline-flex;flex:0 0 auto}
-  .navlinks{
-    display:none;position:absolute;top:100%;left:0;right:0;z-index:25;
-    padding:8px 12px;background:rgba(12,15,16,.98);
-    border:1px solid var(--line);border-top:0;box-shadow:0 14px 28px rgba(0,0,0,.34);
-    flex-direction:column;align-items:stretch;gap:0;
-  }
-  .navlinks.is-open{display:flex}
-  .navlinks a{display:block;padding:12px 8px;font-size:.65rem;letter-spacing:.08em;border-bottom:1px solid var(--line)}
-  .navlinks a:last-child{border-bottom:0}
-  .back-to-top{right:14px;bottom:14px;width:40px;height:40px}
-}
-@media(prefers-reduced-motion:reduce){
-  .back-to-top{transition:none}
-}
-
-/* --- Warm tactile paper finish --- */
-:root{
-  --paper:#0b0c0b;
-  --white:#151715;
-  --ink:#eeeae1;
-  --muted:#aaa99f;
-  --line:#343830;
-  --accent:#df8e6c;
-  --green:#a9bba6;
-}
-body{
-  background-color:var(--paper);
-  background-image:none;
-  background-attachment:fixed;
-}
-body::after{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:19;
-  pointer-events:none;
-  opacity:.13;
-  mix-blend-mode:soft-light;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.52'/%3E%3C/svg%3E");
-  background-size:180px 180px;
-}
-header{
-  background:rgba(11,12,11,.88);
-  border-bottom-color:rgba(220,208,185,.16);
-}
-.profile-card,.project,.approach article,.capability,.deliverables,
-.experience article,.skill,.project-cta,.contact-box{
-  background-image:none;
-  border-color:rgba(220,208,185,.16);
-  box-shadow:inset 0 1px 0 rgba(255,245,225,.025);
-}
-.profile-card{background-color:#151815}
-.project,.experience article,.skill{background-color:#141714}
-.approach article,.capability,.deliverables{background-color:#111411}
-.project-cta,.contact-box{background-color:#171a16}
-.project:hover,.approach article:hover,.capability:hover,.experience article:hover,.skill:hover{
-  border-color:rgba(223,142,108,.48);
-}
-.button{
-  border-color:rgba(220,208,185,.32);
-  background-image:none;
-}
-.fact{border-left-color:var(--accent)}
-.focus-row,.cert,.education{border-color:rgba(220,208,185,.16)}
-.project-media{background-color:#171a16;border-color:rgba(220,208,185,.16)}
-@media(prefers-reduced-transparency:reduce){
-  body::after{opacity:.07}
-}
-
-/* --- User-selectable light and dark themes --- */
-:root{
-  color-scheme:dark;
-  --paper:#0b0c0b;
-  --white:#151715;
-  --ink:#eeeae1;
-  --muted:#aaa99f;
-  --line:#343830;
-  --accent:#df8e6c;
-  --green:#a9bba6;
-  --surface:#141714;
-  --surface-raised:#171a16;
-  --surface-soft:#111411;
-  --body-copy:#c0c0b6;
-  --tag-copy:#b8b8ad;
-  --tag-border:#3d4239;
-  --header-glass:rgba(11,12,11,.88);
-  --shadow:rgba(0,0,0,.25);
-}
-html[data-theme="light"]{
-  color-scheme:light;
-  --paper:#eee9de;
-  --white:#fbf8ef;
-  --ink:#282923;
-  --muted:#696b60;
-  --line:#d4cebf;
-  --accent:#a95739;
-  --green:#58745e;
-  --surface:#f8f4e9;
-  --surface-raised:#f5f0e4;
-  --surface-soft:#e9e3d6;
-  --body-copy:#53554c;
-  --tag-copy:#62645a;
-  --tag-border:#d1cabb;
-  --header-glass:rgba(244,239,228,.9);
-  --shadow:rgba(67,55,38,.12);
-}
-html[data-theme="light"] body{
-  background-color:var(--paper);
-  background-image:none;
-}
-html[data-theme="light"] body::after{
-  opacity:.19;
-  mix-blend-mode:multiply;
-}
-html[data-theme="light"] header{
-  background:var(--header-glass);
-  border-color:var(--line);
-}
-html[data-theme="light"] .hero-intro,
-html[data-theme="light"] .about-copy,
-html[data-theme="light"] .contact-details a,
-html[data-theme="light"] .project p,
-html[data-theme="light"] .experience p,
-html[data-theme="light"] .skill p,
-html[data-theme="light"] .approach p,
-html[data-theme="light"] .capability p,
-html[data-theme="light"] .contact-box p{
-  color:var(--body-copy);
-}
-html[data-theme="light"] .profile-card,
-html[data-theme="light"] .project,
-html[data-theme="light"] .experience article,
-html[data-theme="light"] .skill{
-  background-color:var(--surface);
-  background-image:none;
-  border-color:var(--line);
-  box-shadow:0 1px 0 rgba(255,255,255,.62) inset;
-}
-html[data-theme="light"] .approach article,
-html[data-theme="light"] .capability,
-html[data-theme="light"] .deliverables{
-  background:var(--surface);
-  border-color:var(--line);
-}
-html[data-theme="light"] .project-cta,
-html[data-theme="light"] .contact-box{
-  background:var(--surface);
-  color:var(--ink);
-  border-color:var(--line);
-}
-html[data-theme="light"] .contact-box .eyebrow{color:var(--muted)}
-html[data-theme="light"] .contact-links .button{color:var(--ink);border-color:#b9b19f}
-html[data-theme="light"] .contact-links .button.primary{color:#fff;border-color:var(--accent)}
-html[data-theme="light"] .button{border-color:#b9b19f}
-html[data-theme="light"] .button:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
-html[data-theme="light"] .button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-html[data-theme="light"] .button.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#fff}
-html[data-theme="light"] .cap-tags span,
-html[data-theme="light"] .deliverable-list span,
-html[data-theme="light"] .tag{
-  color:var(--tag-copy);
-  border-color:var(--tag-border);
-}
-html[data-theme="light"] .status{color:var(--green);border-color:#9aaf9b}
-html[data-theme="light"] .status.progress{color:var(--accent);border-color:var(--accent)}
-html[data-theme="light"] .project-media{background:#e1dbce;border-color:var(--line)}
-html[data-theme="light"] .project-placeholder{
-  background:var(--surface-soft);
-}
-html[data-theme="light"] .placeholder-mark{color:var(--accent)}
-html[data-theme="light"] .filter{color:var(--muted);border-color:var(--line)}
-html[data-theme="light"] .filter:hover,
-html[data-theme="light"] .filter.active{background:var(--ink);color:var(--white);border-color:var(--ink)}
-html[data-theme="light"] .profile-card{box-shadow:8px 8px 0 rgba(119,102,75,.12)}
-html[data-theme="light"] .profile-card:hover{box-shadow:12px 12px 0 rgba(119,102,75,.14)}
-html[data-theme="light"] .project:hover{box-shadow:0 18px 38px rgba(68,54,34,.12),5px 5px 0 rgba(119,102,75,.1)}
-html[data-theme="light"] .approach article:hover,
-html[data-theme="light"] .capability:hover,
-html[data-theme="light"] .experience article:hover,
-html[data-theme="light"] .skill:hover{box-shadow:0 12px 30px rgba(68,54,34,.09)}
-html[data-theme="light"] .focus-row,
-html[data-theme="light"] .focus,
-html[data-theme="light"] .cert,
-html[data-theme="light"] .education,
-html[data-theme="light"] .project-bottom{border-color:var(--line)}
-html[data-theme="light"] .back-to-top{
-  background:rgba(251,248,239,.94);
-  color:var(--ink);
-  border-color:#b9b19f;
-  box-shadow:0 5px 18px rgba(68,54,34,.12);
-}
-html[data-theme="light"] .menu-toggle{
-  background:var(--white);
-  color:var(--ink);
-  border-color:var(--line);
-}
-.nav-controls{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 0 auto}
-.navlinks{order:2}
-.nav-controls{order:3}
-.theme-toggle{
-  position:relative;display:inline-flex;align-items:center;justify-content:flex-start;
-  width:108px;height:40px;padding:3px;flex:0 0 auto;overflow:hidden;
-  border:1px solid var(--accent);border-radius:999px;
-  background:var(--surface-soft);color:var(--ink);
-  cursor:pointer;box-shadow:inset 0 1px 3px rgba(0,0,0,.18);
-  transition:background .25s ease,border-color .25s ease,transform .2s ease;
-}
-.theme-toggle:hover{border-color:var(--accent);transform:translateY(-1px)}
-.switch-label{
-  position:absolute;top:50%;left:46px;transform:translateY(-50%);
-  color:var(--ink);font:600 .59rem "DM Mono",monospace;
-  letter-spacing:.1em;line-height:1;pointer-events:none;
-}
-.switch-thumb{
-  position:absolute;top:3px;left:3px;width:32px;height:32px;
-  display:grid;place-items:center;border-radius:50%;
-  color:#fff;background:var(--accent);
-  box-shadow:0 2px 6px rgba(0,0,0,.24);
-  transition:transform .3s cubic-bezier(.22,.75,.25,1),background .25s ease;
-}
-.switch-thumb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.switch-sun{display:none}
-html[data-theme="light"] .switch-thumb{transform:translateX(68px)}
-html[data-theme="light"] .switch-label{left:11px}
-html[data-theme="light"] .switch-moon{display:none}
-html[data-theme="light"] .switch-sun{display:block}
-@media(max-width:620px){
-  .nav-controls{margin-left:auto}
-}
-@media(max-width:390px){
-  .nav-controls{gap:6px}
-  .theme-toggle{width:94px;height:36px}
-  .switch-thumb{width:28px;height:28px}
-  html[data-theme="light"] .switch-thumb{transform:translateX(60px)}
-  .switch-label{left:40px;font-size:.54rem}
-  html[data-theme="light"] .switch-label{left:9px}
-  .switch-thumb svg{width:14px;height:14px}
-}
-@media(prefers-reduced-motion:reduce){
-  .theme-toggle,.switch-thumb{transition:none}
-}
-
-/* --- Minimal custom cursor set: charcoal ink + muted copper --- */
-:root{
-  --site-cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='30' viewBox='0 0 24 30'%3E%3Cpath d='M3 2 3.2 25 9 19.5 13 28 16.5 26.3 12.6 17.8 21.5 17.8Z' fill='%23121416' stroke='%23d7d9dc' stroke-width='1.25' stroke-linejoin='round'/%3E%3Cpath d='M5.5 5.5 5.7 19.5 9.4 16' fill='none' stroke='%23B21E35' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E") 3 2, auto;
-  --site-cursor-pointer:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='25' height='30' viewBox='0 0 25 30'%3E%3Cpath d='M8 14V5.8a2 2 0 0 1 4 0V13 9.5a2 2 0 0 1 4 0V13 10.5a2 2 0 0 1 4 0V19c0 5-3 8-8 8h-1c-3 0-5-1.5-7-4.5l-2.2-3.3a2 2 0 0 1 3.2-2.4L8 19Z' fill='%23121416' stroke='%23d7d9dc' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M8 14V5.8a2 2 0 0 1 4 0V13' fill='none' stroke='%23B21E35' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E") 8 5, pointer;
-}
-html[data-theme="light"]{
-  --site-cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='30' viewBox='0 0 24 30'%3E%3Cpath d='M3 2 3.2 25 9 19.5 13 28 16.5 26.3 12.6 17.8 21.5 17.8Z' fill='%23eee8da' stroke='%23302d26' stroke-width='1.25' stroke-linejoin='round'/%3E%3Cpath d='M5.5 5.5 5.7 19.5 9.4 16' fill='none' stroke='%2394172B' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E") 3 2, auto;
-  --site-cursor-pointer:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='25' height='30' viewBox='0 0 25 30'%3E%3Cpath d='M8 14V5.8a2 2 0 0 1 4 0V13 9.5a2 2 0 0 1 4 0V13 10.5a2 2 0 0 1 4 0V19c0 5-3 8-8 8h-1c-3 0-5-1.5-7-4.5l-2.2-3.3a2 2 0 0 1 3.2-2.4L8 19Z' fill='%23eee8da' stroke='%23302d26' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M8 14V5.8a2 2 0 0 1 4 0V13' fill='none' stroke='%2394172B' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E") 8 5, pointer;
-}
-@media(hover:hover) and (pointer:fine){
-  html,body,body *{cursor:var(--site-cursor)}
-  a:not([aria-disabled="true"]),button:not(:disabled),[role="button"]:not([aria-disabled="true"]),
-  [role="switch"],select:not(:disabled),summary,label[for],
-  input[type="button"],input[type="submit"],input[type="reset"],input[type="range"]{
-    cursor:var(--site-cursor-pointer);
-  }
-  input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="range"]),
-  textarea,[contenteditable="true"]{cursor:text}
-  button:disabled,[aria-disabled="true"],input:disabled,select:disabled{cursor:not-allowed}
-  [draggable="true"],.is-draggable{cursor:grab}
-  [draggable="true"]:active,.is-draggable:active{cursor:grabbing}
-  [data-cursor="crosshair"]{cursor:crosshair}
-  [data-cursor="move"]{cursor:move}
-  [data-cursor="resize-horizontal"]{cursor:ew-resize}
-  [data-cursor="resize-vertical"]{cursor:ns-resize}
-  [data-cursor="resize-diagonal"]{cursor:nwse-resize}
-  [aria-busy="true"]{cursor:progress}
-  [data-cursor="help"]{cursor:help}
-}
-
-
-/* Profile image only — no decorative 3D scene. */
-.hero-visual{display:flex;align-items:center;justify-content:flex-end;min-width:0;min-height:0;width:100%}
-.hero-visual .profile-card{width:min(100%,250px);max-width:250px;margin:0;padding:12px;box-shadow:none}
-.hero-visual .avatar-wrap{aspect-ratio:1;max-height:none}
-.hero-visual .avatar-wrap img{object-position:center 32%}
-.hero-visual .profile-caption{padding-top:12px}
-.hero-visual .profile-caption strong{font-size:.76rem}
-.ui-arrow{display:inline-block;width:.82em;height:.82em;margin-left:.12em;vertical-align:-.08em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
-@media(max-width:900px){.hero-visual{justify-content:flex-end}}
-@media(max-width:620px){.hero-visual{width:100%;justify-content:flex-start;margin:0}.hero-visual .profile-card{width:min(180px,58vw);max-width:180px}}
-/* --- Quiet paper-first visual system --- */
-:root{
-  color-scheme:dark;
-  --paper:#111214;--white:#1a1c1f;--ink:#ededeb;--muted:#a3a6aa;
-  --line:#32353a;--accent:#B21E35;--accent-hover:#8F142A;--green:#9eae9b;
-  --surface:#1a1c1f;--surface-raised:#1a1c1f;--surface-soft:#17191c;
-  --body-copy:#c5c7c9;--tag-copy:#b8bbc0;--tag-border:#393d43;
-  --header-glass:#111214;--shadow:transparent;--shadow-paper:transparent;
-}
-html[data-theme="light"]{
-  color-scheme:light;
-  --paper:#eee8da;--white:#f7f2e7;--ink:#302d26;--muted:#746c60;
-  --line:#d1c7b7;--accent:#94172B;--accent-hover:#781020;--green:#60765a;
-  --surface:#f7f2e7;--surface-raised:#f7f2e7;--surface-soft:#e9e2d5;
-  --body-copy:#5d564a;--tag-copy:#6c6255;--tag-border:#d1c7b7;
-  --header-glass:#eee8da;--shadow:transparent;--shadow-paper:transparent;
-}
-html,body{background:var(--paper)!important}
-body{position:relative;isolation:isolate;background:var(--paper)!important;background-image:none!important;color:var(--ink)}
-html[data-theme="light"] body{background:var(--paper)!important;background-image:none!important}
-body::before{display:none!important}
-body::after{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.16;mix-blend-mode:soft-light;background-size:160px 160px}
-html[data-theme="light"] body::after{opacity:.19;mix-blend-mode:multiply}
-header{position:sticky;top:0;z-index:20}
-main,footer{position:relative;z-index:1}
-header{background:var(--paper)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.skip-link{z-index:100}
-.profile-card,.project,.approach article,.capability,.deliverables,
-.experience article,.skill,.project-cta,.contact-box{
-  background:var(--surface)!important;background-image:none!important;
-  border:1px solid var(--line);border-radius:2px;box-shadow:none!important;
-}
-.hero-visual .profile-card{background:var(--surface)!important}
-.project-media,.project-placeholder{background:var(--surface-soft)!important}
-.project-media{border-bottom:1px solid var(--line)}
-.hero-intro,.about-copy,.project p,.experience p,.skill p,
-.approach p,.capability p,.contact-box p,.contact-details a{color:var(--body-copy)}
-.approach article:hover,.capability:hover,.experience article:hover,.skill:hover,
-.project:hover,.profile-card:hover{transform:none!important;box-shadow:none!important;border-color:var(--line)}
-.project-media img,.project:hover .project-media img{transform:none!important;filter:none!important}
-.project,.profile-card,.approach article,.capability,.experience article,.skill{transition:border-color .18s ease}
-.button{background:transparent!important;background-image:none!important;border:1px solid var(--line);box-shadow:none!important;border-radius:2px;transition:color .18s ease,border-color .18s ease,background-color .18s ease}
-.button.primary{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
-.button:hover{background:var(--surface-soft)!important;color:var(--ink)!important;border-color:var(--ink)!important}
-.button.primary:hover{background:var(--accent)!important;color:#fff!important;filter:brightness(.94)}
-.filter{background:transparent!important;background-image:none!important;border:1px solid var(--line);border-radius:2px}
-.filter:hover,.filter.active{background:var(--ink)!important;color:var(--paper)!important;border-color:var(--ink)!important}
-.cap-tags span,.deliverable-list span,.tag{background:transparent!important;border-color:var(--tag-border)}
-.contact-box{background:var(--surface)!important;color:var(--ink)}
-.contact-box .eyebrow{color:var(--muted)}
-.contact-links .button{color:var(--ink)}
-.contact-links .button.primary{color:#fff}
-html[data-theme="light"] .profile-card,
-html[data-theme="light"] .project,
-html[data-theme="light"] .approach article,
-html[data-theme="light"] .capability,
-html[data-theme="light"] .deliverables,
-html[data-theme="light"] .experience article,
-html[data-theme="light"] .skill,
-html[data-theme="light"] .project-cta,
-html[data-theme="light"] .contact-box{
-  background:var(--surface)!important;background-image:none!important;
-  border-color:var(--line)!important;box-shadow:none!important;
-}
-html[data-theme="light"] .project-media,
-html[data-theme="light"] .project-placeholder{background:var(--surface-soft)!important}
-html[data-theme="light"] .back-to-top{background:var(--surface)!important;color:var(--ink);border-color:var(--line);box-shadow:none!important}
-html[data-theme="light"] .menu-toggle{background:var(--surface)!important;color:var(--ink)}
-.theme-toggle{background:var(--surface)!important;box-shadow:none!important}
-.navlinks.is-open{background:var(--paper)!important;backdrop-filter:none!important}
-.reveal,.reveal.is-visible{opacity:1!important;transform:none!important;transition:none!important}
-.project-cta,.contact-box{border-radius:2px}
-footer{border-top:1px solid var(--line)}
-@media(max-width:620px){.hero-visual{justify-content:flex-start}.hero-visual .profile-card{width:min(180px,58vw);max-width:180px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-
-
-/* Blood-red accent details across the interface. */
-::selection{background:var(--accent);color:#fff}
-.navlinks a.is-active,.navlinks a:hover,.contact-details a:hover{color:var(--accent)}
-a:focus-visible,button:focus-visible{outline-color:var(--accent)}
-.filter.active{border-color:var(--accent)}
-.button.primary{background:var(--accent)}
-.project-link,.eyebrow,.cap-no,.approach-no,.skill h3,.fact{--accent-ink:var(--accent)}
-.fact{border-left-color:var(--accent)}
-
-</style>
 </head>
-<body><a class="skip-link" href="#top">SKIP TO MAIN CONTENT</a>
-<header><nav class="wrap" aria-label="Main navigation">
-<a class="brand" href="#top">ISLAM TAREK <span>—</span> ENGINEERING</a>
-<div class="navlinks" id="site-nav"><a href="#work">WORK</a><a href="#capabilities">CAPABILITIES</a><a href="#about">ABOUT</a><a href="#experience">EXPERIENCE</a><a href="#contact">CONTACT</a></div>
-<div class="nav-controls">
-  <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark theme active. Switch to light theme" title="Switch to light theme">
-    <span class="switch-label">DARK</span>
-    <span class="switch-thumb" aria-hidden="true">
-      <svg class="switch-moon" viewBox="0 0 24 24"><path d="M20.2 15.1A8.7 8.7 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z"/></svg>
-      <svg class="switch-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2.1M12 19.9V22M4.93 4.93l1.48 1.48m11.18 11.18 1.48 1.48M2 12h2.1m15.8 0H22M4.93 19.07l1.48-1.48M17.59 6.41l1.48-1.48"/></svg>
-    </span>
-  </button>
-  <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true">☰</span></button>
-</div>
-</nav></header>
-<main id="top">
-<div class="wrap hero">
-<div class="hero-copy">
-<p class="eyebrow">ELECTRONICS & COMMUNICATIONS ENGINEERING · GIZA, EGYPT</p>
-<h1>Designing<br>hardware<span>.</span><br>Understanding<br>systems<span>.</span></h1>
-<p class="hero-intro">I'm Islam Tarek Moawad, an Electronics & Communications Engineering undergraduate at Helwan University. My primary focus is PCB and hardware design, supported by embedded systems, engineering analysis, and a curiosity about how complex machines work.</p>
-<div class="hero-actions"><a class="button primary" href="#work">EXPLORE PROJECTS <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 7 10 10M8 17h9V8"/></svg></a><a class="button" href="https://raw.githubusercontent.com/IslamHUFE/IslamHUFE/main/portfolio%20and%20CV/Islam%20Tarek%20Moawad.pdf" target="_blank" rel="noopener">VIEW CV <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="button" href="https://github.com/IslamHUFE/IslamHUFE/raw/refs/heads/main/portfolio%20and%20CV/Islam%20Tarek%20Moawad.pdf">DOWNLOAD CV <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v15m-7-7 7 7 7-7"/></svg></a><a class="button" href="https://github.com/IslamHUFE" target="_blank" rel="noopener">GITHUB <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
-<div class="hero-facts"><div class="fact"><strong>PCB & Hardware</strong><span>Primary focus</span></div><div class="fact"><strong>Embedded Systems</strong><span>Development</span></div><div class="fact"><strong>Engineering Analysis</strong><span>SI · EMC · Thermal</span></div></div>
-</div>
-<aside class="hero-visual" aria-label="Profile and external links">
-<a class="profile-card" href="https://github.com/IslamHUFE" target="_blank" rel="noopener noreferrer" aria-label="Visit Islam Tarek Moawad's GitHub profile">
-  <div class="avatar-wrap"><img src="https://github.com/IslamHUFE.png?size=480" alt="Islam Tarek Moawad GitHub profile picture"></div>
-  <div class="profile-caption"><strong>Islam Tarek Moawad</strong><span>GITHUB <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
-</a>
-</aside>
-</div>
-<section id="about" class="wrap">
-<div class="section-head"><div><p class="eyebrow">01 / ABOUT</p><h2>From circuit boards to complete systems.</h2></div><p>A PCB-focused engineering student who enjoys building practical hardware, investigating how it behaves, and making complex ideas easier to understand.</p></div>
-<div class="about-grid"><div class="about-copy">
-<p>My primary focus is PCB and hardware design: translating requirements into schematics and layouts, integrating microcontrollers and interfaces, and considering power, signal integrity, manufacturability, and validation as part of the same process.</p>
-<p>I also explore electromagnetic, thermal, and mechanical simulation to better understand real-world behaviour. I enjoy the investigation behind engineering — not just making something work, but understanding why it works.</p>
-<p>Teaching PCB design and manufacturing at San3a Academy has strengthened another part of my engineering practice: knowledge transfer. I enjoy instructional work, simplifying complex concepts, and helping learners connect engineering ideas with practical design workflows.</p>
-<p>Beyond engineering, I have a personal interest in aircraft and aviation — another expression of my curiosity about complex machines and how they work.</p>
-</div><div class="focus">
-<div class="focus-row"><span>Core discipline</span><span>PCB & Hardware Design</span></div>
-<div class="focus-row"><span>Complementary</span><span>Embedded Systems</span></div>
-<div class="focus-row"><span>Engineering analysis</span><span>SI · EMC · Thermal · FEA</span></div>
-<div class="focus-row"><span>MCU platforms</span><span>STM32 · ESP32 · RP2040</span></div>
-<div class="focus-row"><span>Design tools</span><span>KiCad · FreeCAD</span></div>
-<div class="focus-row"><span>Teaching</span><span>PCB Design · Knowledge Transfer</span></div>
-<div class="focus-row"><span>Personal interest</span><span>Aircraft & Aviation</span></div>
-<div class="focus-row"><span>Based in</span><span>Giza, Egypt</span></div>
-</div></div>
-<div class="approach">
-<article><span class="approach-no">01</span><div><h3>Design</h3><p>Translate requirements into practical schematics, PCB layouts, and hardware architectures.</p></div></article>
-<article><span class="approach-no">02</span><div><h3>Analyze</h3><p>Use simulation and engineering tools to investigate signal, electromagnetic, and thermal behaviour.</p></div></article>
-<article><span class="approach-no">03</span><div><h3>Integrate</h3><p>Bring electronics, embedded firmware, interfaces, and system constraints together.</p></div></article>
-</div>
-</section>
-<section id="capabilities" class="wrap">
-<div class="section-head"><div><p class="eyebrow">02 / CAPABILITIES</p><h2>Practical engineering support.</h2></div><p>Areas where I can contribute to a project, from early design decisions to implementation-ready engineering files.</p></div>
-<div class="capabilities">
-<article class="capability"><span class="cap-no">01 / PCB</span><h3>PCB Design & Layout</h3><p>Schematic capture, component selection support, multilayer board layout, footprint checks, and manufacturing-oriented design review.</p><div class="cap-tags"><span>KiCad</span><span>Altium</span><span>Gerber / BOM</span></div></article>
-<article class="capability"><span class="cap-no">02 / ELECTRONICS</span><h3>Electronics & Hardware Integration</h3><p>Microcontroller-based hardware, power and peripheral integration, interface planning, and practical design considerations for complete boards.</p><div class="cap-tags"><span>STM32</span><span>ESP32</span><span>RP2040</span><span>Interfaces</span></div></article>
-<article class="capability"><span class="cap-no">03 / ANALYSIS</span><h3>Engineering Simulation & Analysis</h3><p>Exploratory analysis of signal integrity, electromagnetic behaviour, and thermal performance using simulation and engineering tools.</p><div class="cap-tags"><span>openEMS</span><span>Elmer FEM</span><span>LTspice</span><span>ParaView</span></div></article>
-<article class="capability"><span class="cap-no">04 / DOCUMENTATION</span><h3>Technical Documentation</h3><p>Organised design files, schematics, BOMs, interface notes, and clear technical documentation that helps teams review and maintain hardware.</p><div class="cap-tags"><span>Design files</span><span>BOM</span><span>Engineering notes</span></div></article>
-</div>
-<div class="deliverables"><div><p class="eyebrow">PROJECT OUTPUTS</p><h3>Clear, reviewable handover.</h3></div><div class="deliverable-list"><span>Source design files</span><span>PDF schematics</span><span>PCB layout</span><span>Gerber & drill files</span><span>BOM</span><span>Technical notes</span></div></div>
-</section>
-<section id="work" class="wrap">
-<div class="section-head"><div><p class="eyebrow">03 / SELECTED WORK</p><h2>Projects & experiments.</h2></div><p>A selection of hardware, software, and engineering analysis. Each project links to its source files or dedicated project page.</p></div>
-<div class="filters" aria-label="Filter projects">
-<button class="filter active" data-filter="all" aria-pressed="true">ALL WORK</button><button class="filter" data-filter="pcb" aria-pressed="false">PCB & HARDWARE</button><button class="filter" data-filter="embedded" aria-pressed="false">EMBEDDED</button><button class="filter" data-filter="analysis" aria-pressed="false">ANALYSIS & SOFTWARE</button>
-</div>
-<div class="filter-count" id="filter-count" aria-live="polite">Showing 8 projects</div>
-<div class="projects">
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
-<article class="project" data-category="analysis">
-<a href="https://github.com/IslamHUFE/Signal-Integrity-Analyzer" target="_blank" rel="noopener" aria-label="Moon SI Analyzer repository"><div class="project-media"><img src="https://raw.githubusercontent.com/IslamHUFE/Signal-Integrity-Analyzer/main/images/screenshots/Basic/S-parameters.png" alt="Moon SI Analyzer S-parameters interface" loading="lazy"></div></a>
-<div class="project-body"><div class="project-meta"><span class="meta">SOFTWARE / SIGNAL INTEGRITY</span><span class="status">COMPLETED</span></div><h3>Moon SI Analyzer</h3><p>A desktop application for Touchstone network analysis, including S-parameters, Smith charts, eye diagrams, jitter, loss, and time-domain tools.</p><div class="project-bottom"><div class="tags"><span class="tag">Python</span><span class="tag">scikit-rf</span><span class="tag">DSP</span></div><a class="project-link" href="moon-si-analyzer.html">PROJECT PAGE <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div></article>
-<article class="project" data-category="pcb embedded">
-<a href="https://github.com/IslamHUFE/Mechanical-Vibrations-Analyzer" target="_blank" rel="noopener" aria-label="Mechanical Vibrations Analyzer repository"><div class="project-media"><img src="https://raw.githubusercontent.com/IslamHUFE/Mechanical-Vibrations-Analyzer/main/figures/4.png" alt="Mechanical Vibrations Analyzer hardware render" loading="lazy"></div></a>
-<div class="project-body"><div class="project-meta"><span class="meta">HARDWARE / MECHANICAL</span><span class="status">COMPLETED</span></div><h3>Mechanical Vibrations Analyzer</h3><p>A six-layer embedded vibration monitor with a custom PCB, live frequency analysis, spectrogram visualisation, and a designed enclosure.</p><div class="project-bottom"><div class="tags"><span class="tag">KiCad</span><span class="tag">FreeCAD</span><span class="tag">Embedded</span></div><a class="project-link" href="https://github.com/IslamHUFE/Mechanical-Vibrations-Analyzer" target="_blank" rel="noopener">REPOSITORY <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div></article>
-<article class="project" data-category="pcb embedded">
-<a href="https://github.com/IslamHUFE/rp2040" target="_blank" rel="noopener" aria-label="RP2040 DevKit repository"><div class="project-media"><img src="https://raw.githubusercontent.com/IslamHUFE/rp2040/main/RS/imgs/6.png" alt="RP2040 DevKit assembled 3D front-side board render" loading="lazy"></div></a>
-<div class="project-body"><div class="project-meta"><span class="meta">PCB DESIGN / EMBEDDED</span><span class="status">COMPLETED</span></div><h3>RP2040 DevKit</h3><p>A four-layer development board based on the RP2040, including schematic, PCB layout, BOM, footprints, and 3D models.</p><div class="project-bottom"><div class="tags"><span class="tag">KiCad</span><span class="tag">4-layer PCB</span><span class="tag">RP2040</span></div><a class="project-link" href="https://github.com/IslamHUFE/rp2040" target="_blank" rel="noopener">REPOSITORY <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div></article>
-<article class="project" data-category="pcb">
-<div class="project-body"><div class="project-meta"><span class="meta">POWER ELECTRONICS / PCB</span><span class="status">COMPLETED</span></div><h3>Discrete Buck Converter</h3><p>A two-layer buck converter using a discrete power stage and NE555-based PWM control, designed, assembled, and tested.</p><div class="project-bottom"><div class="tags"><span class="tag">KiCad</span><span class="tag">NE555</span><span class="tag">Power</span></div><a class="project-link" href="https://github.com/IslamHUFE/Buck-converter" target="_blank" rel="noopener">REPOSITORY <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div></article>
-<article class="project" data-category="pcb embedded">
-<a href="https://github.com/IslamHUFE/CanSat" target="_blank" rel="noopener" aria-label="CanSat repository"><div class="project-media"><img src="https://raw.githubusercontent.com/IslamHUFE/CanSat/master/Gallery/controle-front.png" alt="CanSat controller board front side" loading="lazy"></div></a>
-<div class="project-body"><div class="project-meta"><span class="meta">EMBEDDED / HARDWARE</span><span class="status progress">IN DEVELOPMENT</span></div><h3>CanSat</h3><p>CanSat electronics and microcontroller system development, including controller hardware and base-station work.</p><div class="project-bottom"><div class="tags"><span class="tag">Embedded</span><span class="tag">PCB</span><span class="tag">Systems</span></div><a class="project-link" href="https://github.com/IslamHUFE/CanSat" target="_blank" rel="noopener">REPOSITORY <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div></article>
-<article class="project" data-category="analysis">
-<div class="project-body"><div class="project-meta"><span class="meta">COMMUNICATIONS / SIMULATION</span><span class="status">REPOSITORY</span></div><h3>Communications System Simulations</h3><p>A collection of mathematical visualisations and simulations for wireless, wired, and SDR communication concepts.</p><div class="project-bottom"><div class="tags"><span class="tag">Python</span><span class="tag">GeoGebra</span><span class="tag">Communications</span></div><a class="project-link" href="https://github.com/IslamHUFE/communications-system-simulations" target="_blank" rel="noopener">REPOSITORY <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div></article>
-<article class="project" data-category="analysis">
-<div class="project-body"><div class="project-meta"><span class="meta">ANALOG ELECTRONICS / AI</span><span class="status">PROJECT</span></div><h3>OP-AMP Analog Neural Network</h3><p>An experimental exploration of implementing neural-network concepts with analog operational-amplifier circuitry.</p><div class="project-bottom"><div class="tags"><span class="tag">Analog</span><span class="tag">OP-AMP</span><span class="tag">ANN</span></div><a class="project-link" href="https://github.com/IslamHUFE/OP-AMP-Analog-Neural-Network" target="_blank" rel="noopener">REPOSITORY <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div></article>
-<article class="project" data-category="pcb embedded">
-<div class="project-body"><div class="project-meta"><span class="meta">MICROCONTROLLER / HARDWARE</span><span class="status">PROJECT</span></div><h3>6-LE Microcontroller Board</h3><p>A low-cost microcontroller board concept focused on accessible hardware implementation.</p><div class="project-bottom"><div class="tags"><span class="tag">Microcontrollers</span><span class="tag">Hardware</span></div><a class="project-link" href="https://github.com/IslamHUFE/6-LE" target="_blank" rel="noopener">REPOSITORY <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div></article>
-</div>
-<div class="project-cta"><div><h3>Have a hardware project in mind?</h3><p>Share the requirements, current design stage, or engineering challenge.</p></div><a class="button primary" href="mailto:islam.my01@gmail.com?subject=Hardware%20Project%20Inquiry&body=Hello%20Islam%2C%0A%0AI%27d%20like%20to%20discuss%20a%20hardware%20project.%0A%0AProject%20overview%3A%0ARequirements%3A%0ACurrent%20stage%3A%0ATimeline%3A%0A">DISCUSS A PROJECT <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
-</section>
-<section id="experience" class="wrap">
-<div class="section-head"><div><p class="eyebrow">04 / EXPERIENCE</p><h2>Teaching, teams & practice.</h2></div></div>
-<div class="experience">
-<article><p class="small-label">NOV 2026 — PRESENT · MAADI, CAIRO</p><h3>PCB Design & Manufacturing Instructor</h3><p class="meta">SAN3A ACADEMY</p><p>Teaching PCB design and manufacturing, transferring practical knowledge, and simplifying complex concepts to help learners understand real-world board design workflows.</p></article>
-<article><p class="small-label">INSTRUCTOR</p><h3>IEEE HSB ComSoc</h3><p>Analog IC design instruction and technical knowledge sharing.</p></article>
-<article><p class="small-label">ENGINEERING COMMUNITY</p><h3>Student projects & collaboration</h3><p>Technical contribution across electronics, embedded systems, documentation, and hands-on engineering activities.</p></article>
-</div>
-</section>
-<section class="wrap">
-<div class="section-head"><div><p class="eyebrow">05 / EDUCATION</p><h2>Academic background.</h2></div></div>
-<div class="education"><div><h3>B.Sc. in Electronics & Communications Engineering</h3><p>Helwan University Cairo · Expected graduation: 2028</p></div><span class="small-label">UNDERGRADUATE · 2028</span></div>
-</section>
-<section class="wrap">
-<div class="section-head"><div><p class="eyebrow">06 / SELECTED CERTIFICATIONS</p><h2>Continuous learning.</h2></div><p>Selected technical training and certifications.</p></div>
-<div class="certs">
-<a class="cert" href="https://github.com/IslamHUFE/IslamHUFE/blob/main/certifications/High%20speed%20PCB%20Design%20-%20Udemy.pdf" target="_blank" rel="noopener"><span>High-Speed Design with KiCad</span><span>UDEMY <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-<a class="cert" href="https://github.com/IslamHUFE/IslamHUFE/blob/main/certifications/PCB%20FEA.pdf" target="_blank" rel="noopener"><span>KiCad FEA with Free Software Tools</span><span>UDEMY <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-<a class="cert" href="https://github.com/IslamHUFE/IslamHUFE/blob/main/certifications/EMC%20IMooX.pdf" target="_blank" rel="noopener"><span>Electromagnetic Compatibility Essentials</span><span>TU GRAZ <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-<a class="cert" href="https://github.com/IslamHUFE/IslamHUFE/blob/main/certifications/Microelectronics%20systems%20(NTI).pdf" target="_blank" rel="noopener"><span>Microcontroller-Based Systems</span><span>NTI / ITIDA <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-<a class="cert" href="https://github.com/IslamHUFE/IslamHUFE/blob/main/certifications/Analog%20IC.pdf" target="_blank" rel="noopener"><span>Analog IC Design</span><span>2025 <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-<a class="cert" href="https://github.com/IslamHUFE/IslamHUFE/blob/main/certifications/MATE%20Egypt%202026.pdf" target="_blank" rel="noopener"><span>MATE ROV Egypt 2026</span><span>MATE <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-<a class="cert" href="https://github.com/IslamHUFE/IslamHUFE/blob/main/certifications/MATLAB%20Onramp.pdf" target="_blank" rel="noopener"><span>MATLAB Onramp</span><span>MATHWORKS <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-<a class="cert" href="https://github.com/IslamHUFE/IslamHUFE/blob/main/certifications/Simulink%20Onramp.pdf" target="_blank" rel="noopener"><span>Simulink Onramp</span><span>MATHWORKS <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-</div>
-</section>
-<section class="wrap">
-<div class="section-head"><div><p class="eyebrow">07 / TOOLBOX</p><h2>Tools & disciplines.</h2></div></div>
-<div class="skills">
-<div class="skill"><h3>PCB & hardware</h3><p>KiCad · STM32CubeMX · Cadence Virtuoso · FreeCAD · ESP32 · RP2040</p></div>
-<div class="skill"><h3>Simulation & analysis</h3><p>openEMS · ElmerFEM · LTspice · Proteus · Multisim · MATLAB / Simulink · LabVIEW</p></div>
-<div class="skill"><h3>Programming</h3><p>Python · C · C++ · C# · MATLAB · Bash · LaTeX</p></div>
-<div class="skill"><h3>Systems</h3><p>Linux · Windows · Docker · QEMU / KVM · Git</p></div>
-<div class="skill"><h3>Embedded</h3><p>STM32 · ESP32 · RP2040 · AVR · sensor interfaces · peripheral integration</p></div>
-<div class="skill"><h3>Engineering interests</h3><p>Signal integrity · EMI / EMC · thermal analysis · PCB field simulation · hardware validation</p></div>
-<div class="skill teaching"><h3>Teaching & communication</h3><p>PCB design instruction · Knowledge transfer · Simplifying complex concepts · Technical explanation</p></div>
-</div>
-</section>
-<section id="contact" class="wrap contact">
-<div class="contact-box"><div><p class="eyebrow">08 / CONTACT</p><h2>Let's build something meaningful.</h2><p>Open to conversations about hardware, PCB design, and engineering projects.</p></div><div><div class="contact-links"><a class="button primary" href="mailto:islam.my01@gmail.com?subject=Hardware%20Project%20Inquiry">EMAIL ME <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="button" href="https://www.linkedin.com/in/islamhufe/" target="_blank" rel="noopener">LINKEDIN <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="button" href="https://raw.githubusercontent.com/IslamHUFE/IslamHUFE/main/portfolio%20and%20CV/Islam%20Tarek%20Moawad.pdf" target="_blank" rel="noopener">CV <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div><div class="contact-details"><a href="mailto:islam.my01@gmail.com">ISLAM.MY01@GMAIL.COM</a><a href="https://github.com/IslamHUFE" target="_blank" rel="noopener">GITHUB / ISLAMHUFE</a></div></div></div>
-</section>
+<header class="site-header">
+  <nav class="wrap main-nav" aria-label="Main navigation">
+    <a class="brand" href="#top">Islam Tarek<span class="dot">.</span><span class="brand-sub">Engineering</span></a>
+    <div class="navlinks" id="site-nav">
+      <a href="#work">Work</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="cv.html">View CV</a>
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation">☰</button>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- ================= HERO ================= -->
+  <div class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Electronics &amp; Communications Engineering · Giza, Egypt</p>
+        <h1>Designing hardware<span class="accent">.</span><br>Understanding systems<span class="accent">.</span></h1>
+        <p class="hero-intro">I'm <strong>Islam Tarek Moawad</strong>, an Electronics &amp; Communications Engineering undergraduate at Helwan University. My primary focus is <strong>PCB and hardware design</strong>, supported by embedded systems, engineering analysis, and a curiosity about how complex machines work.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#work">Explore projects <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 7 10 10M8 17h9V8"/></svg></a>
+          <a class="button" href="https://raw.githubusercontent.com/IslamHUFE/IslamHUFE/main/portfolio%20and%20CV/Islam%20Tarek%20Moawad.pdf" target="_blank" rel="noopener">View CV <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="button" href="https://github.com/IslamHUFE/IslamHUFE/raw/refs/heads/main/portfolio%20and%20CV/Islam%20Tarek%20Moawad.pdf">Download CV <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v15m-7-7 7 7 7-7"/></svg></a>
+          <a class="button" href="https://github.com/IslamHUFE" target="_blank" rel="noopener">GitHub <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+        <div class="hero-facts">
+          <div class="fact"><strong>PCB &amp; Hardware</strong><span>Primary focus</span></div>
+          <div class="fact"><strong>Embedded Systems</strong><span>Development</span></div>
+          <div class="fact"><strong>Engineering Analysis</strong><span>SI · EMC · Thermal</span></div>
+        </div>
+        <p class="scroll-hint"><span class="line" aria-hidden="true"></span> Scroll to explore</p>
+      </div>
+      <a class="profile-card" href="https://github.com/IslamHUFE" target="_blank" rel="noopener noreferrer" aria-label="Visit Islam Tarek Moawad's GitHub profile">
+        <div class="avatar-wrap"><img src="https://github.com/IslamHUFE.png?size=480" alt="Islam Tarek Moawad GitHub profile picture" width="480" height="480"></div>
+        <div class="profile-caption"><strong>Islam Tarek Moawad</strong><span>GitHub <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">01 / About</p>
+          <h2>From circuit boards to complete systems.</h2>
+        </div>
+        <p>A PCB-focused engineering student who enjoys building practical hardware, investigating how it behaves, and making complex ideas easier to understand.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>My primary focus is <strong>PCB and hardware design</strong>: translating requirements into schematics and layouts, integrating microcontrollers and interfaces, and considering power, signal integrity, manufacturability, and validation as part of the same process.</p>
+          <p>I also explore electromagnetic, thermal, and mechanical simulation to better understand real-world behaviour. I enjoy the investigation behind engineering — not just making something work, but understanding <em>why</em> it works.</p>
+          <p>Teaching PCB design and manufacturing at San3a Academy has strengthened another part of my engineering practice: knowledge transfer. I enjoy instructional work, simplifying complex concepts, and helping learners connect engineering ideas with practical design workflows.</p>
+          <p>Beyond engineering, I have a personal interest in aircraft and aviation — another expression of my curiosity about complex machines and how they work.</p>
+        </div>
+        <div class="focus-list reveal reveal-delay-1">
+          <div class="focus-row"><span>Core discipline</span><span>PCB &amp; Hardware Design</span></div>
+          <div class="focus-row"><span>Complementary</span><span>Embedded Systems</span></div>
+          <div class="focus-row"><span>Engineering analysis</span><span>SI · EMC · Thermal · FEA</span></div>
+          <div class="focus-row"><span>MCU platforms</span><span>STM32 · ESP32 · RP2040</span></div>
+          <div class="focus-row"><span>Design tools</span><span>KiCad · FreeCAD</span></div>
+          <div class="focus-row"><span>Teaching</span><span>PCB Design · Knowledge Transfer</span></div>
+          <div class="focus-row"><span>Personal interest</span><span>Aircraft &amp; Aviation</span></div>
+          <div class="focus-row"><span>Based in</span><span>Giza, Egypt</span></div>
+        </div>
+      </div>
+      <div class="approach">
+        <article class="reveal"><span class="approach-no">01</span><h3>Design</h3><p>Translate requirements into practical schematics, PCB layouts, and hardware architectures.</p></article>
+        <article class="reveal reveal-delay-1"><span class="approach-no">02</span><h3>Analyze</h3><p>Use simulation and engineering tools to investigate signal, electromagnetic, and thermal behaviour.</p></article>
+        <article class="reveal reveal-delay-2"><span class="approach-no">03</span><h3>Integrate</h3><p>Bring electronics, embedded firmware, interfaces, and system constraints together.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CAPABILITIES ================= -->
+  <section class="block" id="capabilities">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">02 / Capabilities</p>
+          <h2>Practical engineering support.</h2>
+        </div>
+        <p>Areas where I can contribute to a project, from early design decisions to implementation-ready engineering files.</p>
+      </div>
+      <div class="capabilities">
+        <article class="capability reveal"><span class="cap-no">01 / PCB</span><h3>PCB Design &amp; Layout</h3><p>Schematic capture, component selection support, multilayer board layout, footprint checks, and manufacturing-oriented design review.</p><div class="cap-tags"><span>KiCad</span><span>Altium</span><span>Gerber / BOM</span></div></article>
+        <article class="capability reveal reveal-delay-1"><span class="cap-no">02 / Electronics</span><h3>Electronics &amp; Hardware Integration</h3><p>Microcontroller-based hardware, power and peripheral integration, interface planning, and practical design considerations for complete boards.</p><div class="cap-tags"><span>STM32</span><span>ESP32</span><span>RP2040</span><span>Interfaces</span></div></article>
+        <article class="capability reveal"><span class="cap-no">03 / Analysis</span><h3>Engineering Simulation &amp; Analysis</h3><p>Exploratory analysis of signal integrity, electromagnetic behaviour, and thermal performance using simulation and engineering tools.</p><div class="cap-tags"><span>openEMS</span><span>Elmer FEM</span><span>LTspice</span><span>ParaView</span></div></article>
+        <article class="capability reveal reveal-delay-1"><span class="cap-no">04 / Documentation</span><h3>Technical Documentation</h3><p>Organised design files, schematics, BOMs, interface notes, and clear technical documentation that helps teams review and maintain hardware.</p><div class="cap-tags"><span>Design files</span><span>BOM</span><span>Engineering notes</span></div></article>
+      </div>
+      <div class="deliverables reveal">
+        <div><p class="eyebrow">Project outputs</p><h3>Clear, reviewable handover.</h3></div>
+        <div class="deliverable-list"><span>Source design files</span><span>PDF schematics</span><span>PCB layout</span><span>Gerber &amp; drill files</span><span>BOM</span><span>Technical notes</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SELECTED WORK ================= -->
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">03 / Selected work</p>
+          <h2>Projects &amp; experiments.</h2>
+        </div>
+        <p>A selection of hardware, software, and engineering analysis. Each project links to its source files or dedicated project page.</p>
+      </div>
+      <div class="filters reveal" role="group" aria-label="Filter projects">
+        <button class="filter active" type="button" data-filter="all" aria-pressed="true">All work</button>
+        <button class="filter" type="button" data-filter="pcb" aria-pressed="false">PCB &amp; Hardware</button>
+        <button class="filter" type="button" data-filter="embedded" aria-pressed="false">Embedded</button>
+        <button class="filter" type="button" data-filter="analysis" aria-pressed="false">Analysis &amp; Software</button>
+      </div>
+      <p class="filter-count" id="filter-count" aria-live="polite">Showing 8 projects</p>
+
+      <div class="projects">
+        <article class="project reveal" data-category="analysis">
+          <a class="project-media" href="https://github.com/IslamHUFE/Signal-Integrity-Analyzer" target="_blank" rel="noopener" aria-label="Moon SI Analyzer repository">
+            <img src="https://raw.githubusercontent.com/IslamHUFE/Signal-Integrity-Analyzer/main/images/screenshots/Basic/S-parameters.png" alt="Moon SI Analyzer S-parameters interface" loading="lazy" width="800" height="450">
+          </a>
+          <div class="project-body">
+            <div class="project-meta"><span class="meta">Software / Signal Integrity</span><span class="status">Completed</span></div>
+            <h3>Moon SI Analyzer</h3>
+            <p>A desktop application for Touchstone network analysis, including S-parameters, Smith charts, eye diagrams, jitter, loss, and time-domain tools.</p>
+            <div class="project-bottom">
+              <div class="tags"><span class="tag">Python</span><span class="tag">scikit-rf</span><span class="tag">DSP</span></div>
+              <a class="project-link" href="moon-si-analyzer.html">Project page <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal" data-category="pcb embedded">
+          <a class="project-media" href="https://github.com/IslamHUFE/Mechanical-Vibrations-Analyzer" target="_blank" rel="noopener" aria-label="Mechanical Vibrations Analyzer repository">
+            <img src="https://raw.githubusercontent.com/IslamHUFE/Mechanical-Vibrations-Analyzer/main/figures/4.png" alt="Mechanical Vibrations Analyzer hardware render" loading="lazy" width="800" height="450">
+          </a>
+          <div class="project-body">
+            <div class="project-meta"><span class="meta">Hardware / Mechanical</span><span class="status">Completed</span></div>
+            <h3>Mechanical Vibrations Analyzer</h3>
+            <p>A six-layer embedded vibration monitor with a custom PCB, live frequency analysis, spectrogram visualisation, and a designed enclosure.</p>
+            <div class="project-bottom">
+              <div class="tags"><span class="tag">KiCad</span><span class="tag">FreeCAD</span><span class="tag">Embedded</span></div>
+              <a class="project-link" href="https://github.com/IslamHUFE/Mechanical-Vibrations-Analyzer" target="_blank" rel="noopener">Repository <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal" data-category="pcb embedded">
+          <a class="project-media" href="https://github.com/IslamHUFE/rp2040" target="_blank" rel="noopener" aria-label="RP2040 DevKit repository">
+            <img src="https://raw.githubusercontent.com/IslamHUFE/rp2040/main/RS/imgs/6.png" alt="RP2040 DevKit assembled 3D front-side board render" loading="lazy" width="800" height="450">
+          </a>
+          <div class="project-body">
+            <div class="project-meta"><span class="meta">PCB Design / Embedded</span><span class="status">Completed</span></div>
+            <h3>RP2040 DevKit</h3>
+            <p>A four-layer development board based on the RP2040, including schematic, PCB layout, BOM, footprints, and 3D models.</p>
+            <div class="project-bottom">
+              <div class="tags"><span class="tag">KiCad</span><span class="tag">4-layer PCB</span><span class="tag">RP2040</span></div>
+              <a class="project-link" href="https://github.com/IslamHUFE/rp2040" target="_blank" rel="noopener">Repository <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal" data-category="pcb">
+          <div class="project-placeholder" aria-hidden="true"><span class="placeholder-mark">BC</span><span class="placeholder-caption">Power Electronics</span></div>
+          <div class="project-body">
+            <div class="project-meta"><span class="meta">Power Electronics / PCB</span><span class="status">Completed</span></div>
+            <h3>Discrete Buck Converter</h3>
+            <p>A two-layer buck converter using a discrete power stage and NE555-based PWM control, designed, assembled, and tested.</p>
+            <div class="project-bottom">
+              <div class="tags"><span class="tag">KiCad</span><span class="tag">NE555</span><span class="tag">Power</span></div>
+              <a class="project-link" href="https://github.com/IslamHUFE/Buck-converter" target="_blank" rel="noopener">Repository <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal" data-category="pcb embedded">
+          <a class="project-media" href="https://github.com/IslamHUFE/CanSat" target="_blank" rel="noopener" aria-label="CanSat repository">
+            <img src="https://raw.githubusercontent.com/IslamHUFE/CanSat/master/Gallery/controle-front.png" alt="CanSat controller board front side" loading="lazy" width="800" height="450">
+          </a>
+          <div class="project-body">
+            <div class="project-meta"><span class="meta">Embedded / Hardware</span><span class="status progress">In development</span></div>
+            <h3>CanSat</h3>
+            <p>CanSat electronics and microcontroller system development, including controller hardware and base-station work.</p>
+            <div class="project-bottom">
+              <div class="tags"><span class="tag">Embedded</span><span class="tag">PCB</span><span class="tag">Systems</span></div>
+              <a class="project-link" href="https://github.com/IslamHUFE/CanSat" target="_blank" rel="noopener">Repository <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal" data-category="analysis">
+          <div class="project-placeholder" aria-hidden="true"><span class="placeholder-mark">CS</span><span class="placeholder-caption">Simulations</span></div>
+          <div class="project-body">
+            <div class="project-meta"><span class="meta">Communications / Simulation</span><span class="status">Repository</span></div>
+            <h3>Communications System Simulations</h3>
+            <p>A collection of mathematical visualisations and simulations for wireless, wired, and SDR communication concepts.</p>
+            <div class="project-bottom">
+              <div class="tags"><span class="tag">Python</span><span class="tag">GeoGebra</span><span class="tag">Communications</span></div>
+              <a class="project-link" href="https://github.com/IslamHUFE/communications-system-simulations" target="_blank" rel="noopener">Repository <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal" data-category="analysis">
+          <div class="project-placeholder" aria-hidden="true"><span class="placeholder-mark">ANN</span><span class="placeholder-caption">Analog Electronics</span></div>
+          <div class="project-body">
+            <div class="project-meta"><span class="meta">Analog Electronics / AI</span><span class="status">Project</span></div>
+            <h3>OP-AMP Analog Neural Network</h3>
+            <p>An experimental exploration of implementing neural-network concepts with analog operational-amplifier circuitry.</p>
+            <div class="project-bottom">
+              <div class="tags"><span class="tag">Analog</span><span class="tag">OP-AMP</span><span class="tag">ANN</span></div>
+              <a class="project-link" href="https://github.com/IslamHUFE/OP-AMP-Analog-Neural-Network" target="_blank" rel="noopener">Repository <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal" data-category="pcb embedded">
+          <div class="project-placeholder" aria-hidden="true"><span class="placeholder-mark">6-LE</span><span class="placeholder-caption">Microcontroller Board</span></div>
+          <div class="project-body">
+            <div class="project-meta"><span class="meta">Microcontroller / Hardware</span><span class="status">Project</span></div>
+            <h3>6-LE Microcontroller Board</h3>
+            <p>A low-cost microcontroller board concept focused on accessible hardware implementation.</p>
+            <div class="project-bottom">
+              <div class="tags"><span class="tag">Microcontrollers</span><span class="tag">Hardware</span></div>
+              <a class="project-link" href="https://github.com/IslamHUFE/6-LE" target="_blank" rel="noopener">Repository <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="project-cta reveal">
+        <div>
+          <h3>Have a hardware project in mind?</h3>
+          <p>Share the requirements, current design stage, or engineering challenge.</p>
+        </div>
+        <a class="button" href="mailto:islam.my01@gmail.com?subject=Hardware%20Project%20Inquiry&amp;body=Hello%20Islam%2C%0A%0AI%27d%20like%20to%20discuss%20a%20hardware%20project.%0A%0AProject%20overview%3A%0ARequirements%3A%0ACurrent%20stage%3A%0ATimeline%3A%0A">Discuss a project <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section class="block" id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">04 / Experience</p>
+          <h2>Teaching, teams &amp; practice.</h2>
+        </div>
+      </div>
+      <div class="experience">
+        <article class="reveal">
+          <p class="small-label">Nov 2026 — Present · Maadi, Cairo</p>
+          <h3>PCB Design &amp; Manufacturing Instructor</h3>
+          <p class="org">San3a Academy</p>
+          <p>Teaching PCB design and manufacturing, transferring practical knowledge, and simplifying complex concepts to help learners understand real-world board design workflows.</p>
+        </article>
+        <article class="reveal reveal-delay-1">
+          <p class="small-label">Instructor</p>
+          <h3>IEEE HSB ComSoc</h3>
+          <p>Analog IC design instruction and technical knowledge sharing.</p>
+        </article>
+        <article class="reveal reveal-delay-2">
+          <p class="small-label">Engineering community</p>
+          <h3>Student projects &amp; collaboration</h3>
+          <p>Technical contribution across electronics, embedded systems, documentation, and hands-on engineering activities.</p>
+        </article>
+      </div>
+      <div class="education reveal">
+        <div>
+          <p class="eyebrow" style="margin-bottom:10px">05 / Education</p>
+          <h3>B.Sc. in Electronics &amp; Communications Engineering</h3>
+          <p>Helwan University, Cairo · Expected graduation: 2028</p>
+        </div>
+        <span class="year">Undergraduate · 2028</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CERTIFICATIONS ================= -->
+  <section class="block" id="certifications">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">06 / Selected certifications</p>
+          <h2>Continuous learning.</h2>
+        </div>
+        <p>Selected technical training and certifications.</p>
+      </div>
+      <div class="certs reveal">
+        <a class="cert" href="https://github.com/IslamHUFE/IslamHUFE/blob/main/certifications/High%20speed%20PCB%20Design%20-%20Udemy.pdf" target="_blank" rel="noopener"><span>High-Speed Design with KiCad</span><span class="issuer">Udemy <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        <a class="cert" href="https://github.com/IslamHUFE/IslamHUFE/blob/main/certifications/PCB%20FEA.pdf" target="_blank" rel="noopener"><span>KiCad FEA with Free Software Tools</span><span class="issuer">Udemy <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        <a class="cert" href="https://github.com/IslamHUFE/IslamHUFE/blob/main/certifications/EMC%20IMooX.pdf" target="_blank" rel="noopener"><span>Electromagnetic Compatibility Essentials</span><span class="issuer">TU Graz <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        <a class="cert" href="https://github.com/IslamHUFE/IslamHUFE/blob/main/certifications/Microelectronics%20systems%20(NTI).pdf" target="_blank" rel="noopener"><span>Microcontroller-Based Systems</span><span class="issuer">NTI / ITIDA <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        <a class="cert" href="https://github.com/IslamHUFE/IslamHUFE/blob/main/certifications/Analog%20IC.pdf" target="_blank" rel="noopener"><span>Analog IC Design</span><span class="issuer">2025 <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        <a class="cert" href="https://github.com/IslamHUFE/IslamHUFE/blob/main/certifications/MATE%20Egypt%202026.pdf" target="_blank" rel="noopener"><span>MATE ROV Egypt 2026</span><span class="issuer">MATE <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        <a class="cert" href="https://github.com/IslamHUFE/IslamHUFE/blob/main/certifications/MATLAB%20Onramp.pdf" target="_blank" rel="noopener"><span>MATLAB Onramp</span><span class="issuer">MathWorks <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        <a class="cert" href="https://github.com/IslamHUFE/IslamHUFE/blob/main/certifications/Simulink%20Onramp.pdf" target="_blank" rel="noopener"><span>Simulink Onramp</span><span class="issuer">MathWorks <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TOOLBOX ================= -->
+  <section class="block" id="toolbox">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">07 / Toolbox</p>
+          <h2>Tools &amp; disciplines.</h2>
+        </div>
+      </div>
+      <div class="skills">
+        <div class="skill reveal"><h3>PCB &amp; Hardware</h3><p>KiCad · STM32CubeMX · Cadence Virtuoso · FreeCAD · ESP32 · RP2040</p></div>
+        <div class="skill reveal reveal-delay-1"><h3>Simulation &amp; Analysis</h3><p>openEMS · ElmerFEM · LTspice · Proteus · Multisim · MATLAB / Simulink · LabVIEW</p></div>
+        <div class="skill reveal reveal-delay-2"><h3>Programming</h3><p>Python · C · C++ · C# · MATLAB · Bash · LaTeX</p></div>
+        <div class="skill reveal"><h3>Systems</h3><p>Linux · Windows · Docker · QEMU / KVM · Git</p></div>
+        <div class="skill reveal reveal-delay-1"><h3>Embedded</h3><p>STM32 · ESP32 · RP2040 · AVR · sensor interfaces · peripheral integration</p></div>
+        <div class="skill reveal reveal-delay-2"><h3>Engineering Interests</h3><p>Signal integrity · EMI / EMC · thermal analysis · PCB field simulation · hardware validation</p></div>
+        <div class="skill teaching reveal"><h3>Teaching &amp; Communication</h3><p>PCB design instruction · Knowledge transfer · Simplifying complex concepts · Technical explanation</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="block" id="contact" style="border-bottom:0">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <div>
+          <p class="eyebrow">08 / Contact</p>
+          <h2>Let's build something meaningful.</h2>
+          <p>Open to conversations about hardware, PCB design, and engineering projects.</p>
+        </div>
+        <div>
+          <div class="contact-links">
+            <a class="button primary" href="mailto:islam.my01@gmail.com?subject=Hardware%20Project%20Inquiry">Email me <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="button" href="https://www.linkedin.com/in/islamhufe/" target="_blank" rel="noopener">LinkedIn <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="button" href="https://raw.githubusercontent.com/IslamHUFE/IslamHUFE/main/portfolio%20and%20CV/Islam%20Tarek%20Moawad.pdf" target="_blank" rel="noopener">CV <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+          <div class="contact-details">
+            <a href="mailto:islam.my01@gmail.com">islam.my01@gmail.com</a>
+            <a href="https://github.com/IslamHUFE" target="_blank" rel="noopener">GitHub / IslamHUFE</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
-<button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top"><svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20V5m-7 7 7-7 7 7"/></svg></button>
-<footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> ISLAM TAREK MOAWAD</span><span>HARDWARE · ELECTRONICS · SYSTEMS</span></div></footer>
-<script>
-document.getElementById("year").textContent=new Date().getFullYear();
-const filters=[...document.querySelectorAll(".filter")],cards=[...document.querySelectorAll(".project")];
-const filterCount=document.getElementById("filter-count");
-function applyProjectFilter(button){
-  const key=button.dataset.filter;
-  filters.forEach(item=>{
-    const active=item===button;
-    item.classList.toggle("active",active);
-    item.setAttribute("aria-pressed",String(active));
-  });
-  let visible=0;
-  cards.forEach(card=>{
-    const show=key==="all"||card.dataset.category.split(" ").includes(key);
-    card.hidden=!show;
-    if(show) visible++;
-  });
-  filterCount.textContent="Showing "+visible+" of "+cards.length+" projects";
-}
-filters.forEach(button=>button.addEventListener("click",()=>applyProjectFilter(button)));
-filterCount.textContent="Showing "+cards.length+" projects";
 
-const menuToggle=document.querySelector(".menu-toggle");
-const siteNav=document.getElementById("site-nav");
-function closeSiteNav(){
-  if(!menuToggle||!siteNav)return;
-  siteNav.classList.remove("is-open");
-  menuToggle.setAttribute("aria-expanded","false");
-  menuToggle.setAttribute("aria-label","Open navigation");
-  menuToggle.querySelector("span").textContent="☰";
-}
-if(menuToggle&&siteNav){
-  menuToggle.addEventListener("click",()=>{
-    const isOpen=menuToggle.getAttribute("aria-expanded")==="true";
-    menuToggle.setAttribute("aria-expanded",String(!isOpen));
-    menuToggle.setAttribute("aria-label",isOpen?"Open navigation":"Close navigation");
-    menuToggle.querySelector("span").textContent=isOpen?"☰":"×";
-    siteNav.classList.toggle("is-open",!isOpen);
-  });
-  siteNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeSiteNav));
-  document.addEventListener("keydown",event=>{if(event.key==="Escape")closeSiteNav();});
-  window.addEventListener("resize",()=>{if(window.innerWidth>620)closeSiteNav();});
-}
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+  <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20V5m-7 7 7-7 7 7"/></svg>
+</button>
 
-const backToTop=document.getElementById("back-to-top");
-function updateBackToTop(){backToTop.classList.toggle("is-visible",window.scrollY>600);}
-window.addEventListener("scroll",updateBackToTop,{passive:true});
-updateBackToTop();
-backToTop.addEventListener("click",()=>{
-  const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({top:0,behavior:reduceMotion?"auto":"smooth"});
-});
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© <span id="year">2026</span> Islam Tarek Moawad</span>
+    <span>Hardware <span class="red">·</span> Electronics <span class="red">·</span> Systems</span>
+  </div>
+</footer>
 
-const themeToggle=document.getElementById("theme-toggle");
-const themeColor=document.getElementById("theme-color");
-const systemThemeQuery=window.matchMedia("(prefers-color-scheme: dark)");
-function applyTheme(theme,preference){
-  document.documentElement.setAttribute("data-theme",theme);
-  document.documentElement.setAttribute("data-theme-preference",preference||"saved");
-  const isDark=theme==="dark";
-  themeToggle.setAttribute("aria-label",isDark?"Dark theme active. Switch to light theme":"Light theme active. Switch to dark theme");
-  themeToggle.setAttribute("title",isDark?"Switch to light theme":"Switch to dark theme");
-  themeToggle.setAttribute("aria-checked",String(!isDark));
-  const switchLabel=themeToggle.querySelector(".switch-label");
-  if(switchLabel)switchLabel.textContent=isDark?"DARK":"LIGHT";
-  if(themeColor)themeColor.setAttribute("content",isDark?"#111214":"#eee8da");
-}
-if(themeToggle){
-  const initialTheme=document.documentElement.getAttribute("data-theme")||"dark";
-  applyTheme(initialTheme,document.documentElement.getAttribute("data-theme-preference")||"system");
-  themeToggle.addEventListener("click",()=>{
-    const currentTheme=document.documentElement.getAttribute("data-theme");
-    const nextTheme=currentTheme==="dark"?"light":"dark";
-    try{localStorage.setItem("portfolio-theme",nextTheme);}catch(e){}
-    applyTheme(nextTheme,"saved");
-  });
-  if(systemThemeQuery.addEventListener){
-    systemThemeQuery.addEventListener("change",event=>{
-      if(document.documentElement.getAttribute("data-theme-preference")==="system"){
-        applyTheme(event.matches?"dark":"light","system");
-      }
-    });
-  }
-}
-
-
-
-</script>
+<script src="assets/script.js" defer></script>
 </body>
 </html>
